@@ -4,3 +4,6 @@ github-publish/
 *.mp4
 .DS_Store
 .venv/
+
+# 작업 내부 파일
+.solar-work/
