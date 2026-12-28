@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새싹링고(SeSAClingo) - 과제 소개</title>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5b6472;
+    --green: #58cc02;
+    --green-dark: #46b30a;
+    --green-light: #e9f9e2;
+    --green-pale: #f0fae8;
+    --yellow: #ffc800;
+    --line: #1c1c1c;
+    --paper: #ffffff;
+    --canvas: #f2fbe8;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    display: grid;
+    place-items: start center;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 24px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .slide {
+    width: min(100%, 1280px);
+    margin: 0 auto;
+    padding: 10px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 8px;
+    background: var(--paper);
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 0 var(--line);
+    min-height: 60vh;
+  }
+
+  .slide > * { position: relative; z-index: 1; }
+
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    background: var(--canvas);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 8px;
+  }
+
+  .header-logo {
+    width: 64px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .title-block h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+  }
+
+  .title-block .subtitle {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 26px;
+    line-height: 1.4;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "card1 card2"
+      "spacer spacer"
+      "card3 card4";
+    gap: 14px;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--line);
+    padding: 10px;
+  }
+
+  .card-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .card-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2.5px solid var(--line);
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .card-label h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .card .muted {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 24px;
+  }
+
+  .change-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .change-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--green-light);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .change-row .arrow {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--green-dark);
+    flex: 0 0 26px;
+  }
+
+  .change-row .now {
+    font-size: 25px;
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 70px;
+  }
+
+  .change-row .to {
+    font-size: 26px;
+    font-weight: 900;
+    white-space: nowrap;
+    min-width: 40px;
+  }
+
+  .change-row .desc {
+    font-size: 24px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  .task-line {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.35;
+    white-space: pre-line;
+  }
+
+  .task-line .role {
+    color: var(--green-dark);
+    display: block;
+    margin-top: 4px;
+    font-size: 25px;
+  }
+
+  /* ===== 시스템 동작 흐름도 (slide 2) ===== */
+
+  .system-flow h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 900;
+  }
+
+  .usecase-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .usecase-table {
+    margin-top: 14px;
+    overflow-x: auto;
+  }
+
+  .usecase-table table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .usecase-table caption {
+    caption-side: top;
+    padding: 0 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .usecase-table th, .usecase-table td {
+    padding: 8px 12px;
+    border: 1.5px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .usecase-table thead th {
+    background: var(--green);
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .usecase-table tbody tr:nth-child(even) { background: #f8fcea; }
+
+  .usecase-table tbody th {
+    background: var(--green-light);
+    font-weight: 900;
+    white-space: nowrap;
+    width: 120px;
+    font-size: 13px;
+  }
+
+  /* ===== 발표 모드 ===== */
+
+  .deck-controls {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 12px 10px;
+    background: var(--paper);
+    border-top: 3px solid var(--line);
+    z-index: 10;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 2.5px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 4px 0 var(--line);
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--green-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+
+  .slide-counter {
+    min-width: 64px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  body.is-presentation {
+    overflow: hidden;
+    display: block;
+  }
+
+  body.is-presentation .slide {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 20px 28px;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 10px;
+    border-radius: 0;
+    border: 0;
+    box-shadow: 0 0 0 var(--line);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    transform: translateX(24px);
+  }
+
+  body.is-presentation .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+    transform: translateX(0);
+  }
+
+  body.is-presentation .slide.slide-prev {
+    transform: translateX(-24px);
+  }
+
+  body.is-presentation .deck-controls { display: flex; }
+
+  @media (max-width: 480px) {
+    .usecase-table table { font-size: 12px; min-width: 380px; }
+    .usecase-table th, .usecase-table td { padding: 4px 6px; }
+    .system-flow h2 { font-size: 17px; }
+    body.is-presentation .slide { padding: 12px 14px; }
+  }
+  /* 카드1·2: 상단 영역 — 글씨·패딩 확대 */
+  .slide-1 .card:nth-child(1),
+  .slide-1 .card:nth-child(2) {
+    grid-area: card1;
+  }
+  .slide-1 .card:nth-child(1) {
+    grid-area: card1;
+  }
+  .slide-1 .card:nth-child(2) {
+    grid-area: card2;
+  }
+  .slide-1 .card:nth-child(3) {
+    grid-area: card3;
+  }
+  .slide-1 .card:nth-child(4) {
+    grid-area: card4;
+  }
+
+  .slide-1 .card {
+    padding: 16px 18px;
+  }
+
+  .slide-1 .card p {
+    font-size: 28px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  .slide-1 .card .card-label {
+    margin-bottom: 12px;
+  }
+
+  .slide-1 .card .card-label h2 {
+    font-size: 28px;
+  }
+
+  .slide-1 .card .card-num {
+    width: 34px;
+    height: 34px;
+    font-size: 28px;
+  }
+
+  /* 카드3: 각 행이 두 줄로 어색하게 끊기지 않도록 nowrap */
+  .slide-1 .change-row .now,
+  .slide-1 .change-row .to,
+  .slide-1 .change-row .desc {
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .slide-1 .change-row {
+    flex-wrap: nowrap;
+    padding: 8px 12px;
+  }
+
+  .slide-1 .change-row .desc {
+    margin-left: 8px;
+    flex: 1 1 auto;
+  }
+
+  /* spacer: 카드1·2와 카드3·4 사이 간격 */
+  .slide-1 .spacer {
+    grid-area: spacer;
+    min-height: 24px;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="slide slide-1">
+
+    <header class="header">
+      <div class="title-block">
+        <h1>새싹링고(SeSAClingo) - 과제 소개</h1>
+        <p class="subtitle">오늘 하루 작성한 프롬프트 바탕으로 퀴즈 생성</p>
+      </div>
+      <img class="header-logo" src="../sprout.png" alt="새싹 로고">
+    </header>
+
+    <main class="body">
+
+      <section class="card">
+        <div class="card-label">
+          <span class="card-num">1</span>
+          <h2>누가 쓰는지</h2>
+        </div>
+        <p>매일 AI를 쓰는 SeSAC 교육생 및 일반 사용자</p>
+        <p class="muted">1일 1회 프롬프트 셀프 점검 루틴 대상</p>
+      </section>
+
+      <section class="card">
+        <div class="card-label">
+          <span class="card-num">2</span>
+          <h2>지금 불편한 점</h2>
+        </div>
+        <p>오늘 하루 동안 작업한 프롬프트를 다시 확인하는 전용 툴 부재</p>
+        <p class="muted">(매일의 작업을 객관적으로 점검할 전용 툴의 필요성 체감)</p>
+      </section>
+
+      <div class="spacer"></div>
+
+      <section class="card change-card">
+        <div class="card-label">
+          <span class="card-num">3</span>
+          <h2>프로젝트 개선한 점</h2>
+        </div>
+
+        <div class="change-row">
+          <span class="now">오탐(FP) 8건</span>
+          <span class="arrow">→</span>
+          <span class="to">0건</span>
+          <span class="desc">AI 성능: 1차~5차 평가를 통해 개선</span>
+        </div>
+
+        <div class="change-row">
+          <span class="now">퀴즈 생성 5초 이상</span>
+          <span class="arrow">→</span>
+          <span class="to">5초 이내</span>
+          <span class="desc">기능 개선: 퀴즈 생성 시간 단축</span>
+        </div>
+
+        <div class="change-row">
+          <span class="now">사용자 입력 3가지+AI조언</span>
+          <span class="arrow">→</span>
+          <span class="to">프롬프트 복붙 및 퀴즈 생성</span>
+          <span class="desc">사용성 개선: 사용시간·인지시간 단축</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-label">
+          <span class="card-num">4</span>
+          <h2>과제 · UX · 디자인</h2>
+        </div>
+        <p class="task-line">동작(100건 검증): 새 입력 포함 테스트셋 통과 (1차 필터 + Solar Mini 4.5)
+UX(입력 개선): 직접 작성 부담 → 프롬프트 붙여넣기 · 듀오링고형 퀴즈
+디자인 개선: AI 기본 UI에서 카드 정렬 · 글자 크기 · 대비 개편</p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <div class="slide slide-2">
+
+    <section class="system-flow">
+      <h2>시스템 동작 흐름도</h2>
+
+      <img class="usecase-svg" src="SeSAClingo-Systemflow-new.png" alt="새싹링고 v2 시스템 동작 흐름도">
+
+    </section>
+
+  </div>
+
+  <div class="deck-controls" aria-label="화면 이동">
+    <button class="nav-btn" id="prev-slide" type="button" aria-label="이전 화면">←</button>
+    <span class="slide-counter" id="slide-counter" aria-live="polite">1 / 2</span>
+    <button class="nav-btn" id="next-slide" type="button" aria-label="다음 화면">→</button>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prev-slide');
+      const nextBtn = document.getElementById('next-slide');
+      const counter = document.getElementById('slide-counter');
+      let index = 0;
+
+      function isWideEnough() {
+        return window.innerWidth >= 768;
+      }
+
+      function applyPresentationMode() {
+        if (!isWideEnough()) {
+          document.body.classList.remove('is-presentation');
+          return;
+        }
+        document.body.classList.add('is-presentation');
+      }
+
+      function updateSlide() {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+          slide.classList.toggle('slide-prev', i === index - 1);
+        });
+        counter.textContent = (index + 1) + ' / ' + slides.length;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+      }
+
+      function goTo(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        updateSlide();
+      }
+
+      prevBtn.addEventListener('click', () => goTo(index - 1));
+      nextBtn.addEventListener('click', () => goTo(index + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+        if (e.key === ' ') { e.preventDefault(); goTo(index + 1); }
+      });
+
+      window.addEventListener('resize', applyPresentationMode);
+      applyPresentationMode();
+      updateSlide();
+    })();
+  </script>
+
+</body>
+</html>
