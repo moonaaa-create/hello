@@ -1,0 +1,6 @@
+pyenv: cannot rehash: /Users/a111/.pyenv/shims isn't writable
+pyenv: cannot rehash: /Users/a111/.pyenv/shims isn't writable
+pyenv: cannot rehash: /Users/a111/.pyenv/shims isn't writable
+127.0.0.1 - - [28/Dec/2026 15:17:06] "GET /talk/intro.html HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 15:17:06] code 404, message File not found
+127.0.0.1 - - [28/Dec/2026 15:17:06] "GET /favicon.ico HTTP/1.1" 404 -

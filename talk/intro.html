@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새싹링고(SeSAClingo) - 과제 소개</title>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5b6472;
+    --green: #58cc02;
+    --green-dark: #46b30a;
+    --green-light: #e9f9e2;
+    --yellow: #ffc800;
+    --line: #1c1c1c;
+    --paper: #ffffff;
+    --canvas: #f2fbe8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    display: grid;
+    place-items: center;
+    align-items: center;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 24px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .slide {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    padding: 10px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 10px;
+    background: var(--paper);
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 6px 0 var(--line);
+  }
+
+  .slide > * { position: relative; z-index: 1; }
+
+  .header {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10px;
+    align-items: center;
+    background: var(--canvas);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .title-block h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 900;
+  }
+
+  .title-block .subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 28px;
+  }
+
+  .board-tag {
+    display: inline-block;
+    margin-top: 4px;
+    background: var(--yellow);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .board-line {
+    margin: 0 12px 0;
+    padding: 6px 14px;
+    background: var(--canvas);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    font-size: 26px;
+    color: var(--ink);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .title-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .title-stat {
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+    box-shadow: 0 3px 0 var(--line);
+  }
+
+  .title-stat b {
+    display: block;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 900;
+  }
+
+  .title-stat span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 26px;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--line);
+    padding: 12px;
+  }
+
+  .card-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .card-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2.5px solid var(--line);
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .card-label h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .card .muted {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 24px;
+  }
+
+  .change-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .change-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--green-light);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .change-row .arrow {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--green-dark);
+    flex: 0 0 26px;
+  }
+
+  .change-row .now {
+    font-size: 25px;
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 70px;
+  }
+
+  .change-row .to {
+    font-size: 26px;
+    font-weight: 900;
+  }
+
+  .change-row .desc {
+    font-size: 24px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  .task-line {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.35;
+    white-space: pre-line;
+  }
+
+  .task-line .role {
+    color: var(--green-dark);
+    display: block;
+    margin-top: 4px;
+    font-size: 25px;
+  }
+
+  footer {
+    color: var(--muted);
+    font-size: 24px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  @media (max-aspect-ratio: 16 / 9) {
+    .slide {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      min-height: 100vh;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <header class="header">
+    <div class="title-block">
+      <h1>새싹링고(SeSAClingo)</h1>
+      <p class="subtitle">오늘 하루 작성한 프롬프트 바탕으로 퀴즈 생성</p>
+      <p class="board-tag">현황판</p>
+    </div>
+    <div class="title-stats">
+      <div class="title-stat"><b>AI 사용자</b><span>모두를 위한 셀프 점검</span></div>
+      <div class="title-stat"><b>Solar Mini 4.5</b><span>퀴즈 생성 기반</span></div>
+    </div>
+  </header>
+
+  <p class="board-line">현황판 · 전체 점수 15/20 (평균 3.75/5) · 담당자: 문서 담당 서브 에이전트</p>
+
+  <main class="body">
+
+    <section class="card">
+      <div class="card-label">
+        <span class="card-num">1</span>
+        <h2>누가 쓰는지</h2>
+      </div>
+      <p>AI를 사용하는 사람들 모두</p>
+    </section>
+
+    <section class="card">
+      <div class="card-label">
+        <span class="card-num">2</span>
+        <h2>지금 불편한 점</h2>
+      </div>
+      <p>오늘 하루 내가 작성한 프롬프트를 점검하는 툴이 없음</p>
+      <p class="muted">퀴즈를 통해 AI를 잘 쓰고 있는지 셀프 점검 필요</p>
+    </section>
+
+    <section class="card change-card">
+      <div class="card-label">
+        <span class="card-num">3</span>
+        <h2>바뀌는 점</h2>
+      </div>
+
+      <div class="change-row">
+        <span class="now">없음</span>
+        <span class="arrow">→</span>
+        <span class="to">제공</span>
+        <span class="desc">프롬프트 점검 도구 (1차 필터링 + Solar Mini 4.5 판단)</span>
+      </div>
+
+      <div class="change-row">
+        <span class="now">아직</span>
+        <span class="arrow">→</span>
+        <span class="to">5초 이내</span>
+        <span class="desc">퀴즈 생성 시간</span>
+      </div>
+
+      <div class="change-row">
+        <span class="now">없음</span>
+        <span class="arrow">→</span>
+        <span class="to">3줄 이상</span>
+        <span class="desc">팁 제공</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-label">
+        <span class="card-num">4</span>
+        <h2>과제</h2>
+      </div>
+      <p class="task-line">사용자가 AI에게 입력한 프롬프트를 입력받아
+Solar Mini 4.5 기반으로 퀴즈 3문제 생성 및 팁 3줄 제공
+<span class="role">담당자 : 문서 담당 서브 에이전트</span></p>
+    </section>
+
+  </main>
+
+  <footer>근거: topic.html 성공 기준 · index.html 현황판 · topic.html에 없는 수치는 '아직'으로 표시</footer>
+
+</div>
+
+</body>
+</html>
