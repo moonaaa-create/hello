@@ -203,50 +203,6 @@
       color: var(--muted);
     }
 
-    /* ===== 버튼 ===== */
-    .actions {
-      grid-column: 1 / -1;
-      display: flex;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .button-primary {
-      flex: 1 1 0;
-      padding: 14px 18px;
-      background: var(--green);
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 4px 0 var(--line);
-      color: var(--ink);
-      font: inherit;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.05s linear, box-shadow 0.05s linear;
-    }
-    .button-primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--line);
-    }
-    .button-secondary {
-      flex: 0 0 auto;
-      padding: 14px 20px;
-      background: #ffffff;
-      border: 2px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 4px 0 var(--line);
-      color: var(--ink);
-      font: inherit;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.05s linear, box-shadow 0.05s linear;
-    }
-    .button-secondary:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--line);
-    }
-
     /* ===== 푸터 ===== */
     .footer {
       padding: 18px 24px;
@@ -277,7 +233,6 @@
         grid-template-columns: 1fr;
         padding: 24px 24px 18px;
       }
-      .actions { flex-direction: column; }
     }
   </style>
 </head>
@@ -352,11 +307,6 @@
             </ul>
           </div>
         </section>
-
-        <div class="actions">
-          <button class="button-primary" type="button">발표 시작하기</button>
-          <button class="button-secondary" type="button">새 질문 입력하기</button>
-        </div>
 
       </main>
 
