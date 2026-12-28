@@ -3,21 +3,339 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>공사 중</title>
+  <title>새싹 링고 · 문경수 자기소개</title>
   <style>
-    html, body { height: 100%; margin: 0; }
+    :root {
+      --ink: #1c1c1c;
+      --muted: #5b6472;
+      --green: #58cc02;
+      --green-dark: #46b30a;
+      --green-light: #e9f9e2;
+      --green-pale: #f0fae8;
+      --red: #e53935;
+      --red-light: #fdecea;
+      --yellow: #ffc800;
+      --yellow-light: #fff4cc;
+      --line: #1c1c1c;
+      --paper: #ffffff;
+      --canvas: #f2fbe8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
     body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .stage {
+      min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #ffffff;
-      color: #1c1c1c;
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
-      font-size: 1.5rem;
+      padding: 24px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 6px 0 var(--line);
+      overflow: hidden;
+    }
+
+    /* ===== 상단 ===== */
+    .topbar {
+      padding: 18px 24px;
+      border-bottom: 3px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left { flex: 1 1 auto; min-width: 0; }
+    .eyebrow {
+      margin: 0 0 2px;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* ===== 히어로 ===== */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 36px 28px;
+      background: var(--green-pale);
+      border-bottom: 3px solid var(--line);
+    }
+    .hero-text { flex: 1 1 auto; min-width: 0; }
+    .hero .eyebrow { margin-bottom: 10px; }
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+    }
+    .hero .lead {
+      margin: 0;
+      font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .hero-sprout {
+      flex: 0 0 auto;
+      width: 140px;
+      height: 170px;
+      pointer-events: none;
+    }
+    .hero-sprout svg { width: 100%; height: 100%; }
+
+    /* ===== 본문 ===== */
+    .main { padding: 28px 24px; }
+
+    .panel-title {
+      margin: 0 0 16px;
+      font-size: 22px;
+      line-height: 1.4;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    .panel-title .num {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 2px 12px;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 900;
+      vertical-align: 2px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 2.5px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 4px 0 var(--line);
+      padding: 22px 22px;
+      margin-bottom: 20px;
+    }
+    .card:last-child { margin-bottom: 0; }
+
+    .card p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .list li {
+      position: relative;
+      padding: 14px 16px 14px 46px;
+      background: var(--green-pale);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      font-size: 17px;
       font-weight: 700;
+      line-height: 1.6;
+    }
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid var(--line);
+    }
+
+    .note {
+      margin: 14px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* ===== 버튼 ===== */
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .button-primary {
+      flex: 1 1 0;
+      padding: 16px 18px;
+      background: var(--green);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--line);
+      color: var(--ink);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.05s linear, box-shadow 0.05s linear;
+    }
+    .button-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .button-secondary {
+      flex: 0 0 auto;
+      padding: 16px 22px;
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--line);
+      color: var(--ink);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.05s linear, box-shadow 0.05s linear;
+    }
+    .button-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    /* ===== 푸터 ===== */
+    .footer {
+      padding: 22px 24px;
+      border-top: 3px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .footer .fun {
+      color: var(--green-dark);
+      font-weight: 900;
+    }
+
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; align-items: flex-start; }
+      .hero-sprout { width: 110px; height: 130px; }
+      .actions { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <p>공사 중</p>
+  <div class="stage">
+    <div class="app">
+
+      <!-- ===== 상단 ===== -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <p class="eyebrow">새싹 링고 · 자기소개</p>
+          <h1>SeSAClingo</h1>
+        </div>
+        <span class="badge">발표용</span>
+      </header>
+
+      <!-- ===== 히어로 ===== -->
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">이름과 소개</p>
+          <h2>문경수</h2>
+          <p class="lead">졸업을 앞두고 있는 4학년 대학생입니다.<br>앞으로 잘 부탁드리겠습니다.</p>
+        </div>
+        <div class="hero-sprout" aria-hidden="true">
+          <svg viewBox="0 0 160 200" focusable="false">
+            <ellipse class="sprout__soil" cx="80" cy="182" rx="58" ry="14" fill="#d8e9c9"></ellipse>
+            <g class="sprout__stem">
+              <path d="M80 178V88" fill="none" stroke="#46b30a" stroke-width="11" stroke-linecap="round"></path>
+            </g>
+            <path class="sprout__leaf sprout__leaf--left" d="M80 142C44 142 22 112 34 80C74 84 86 114 80 142Z" fill="#58cc02" stroke="#46b30a" stroke-width="5" stroke-linejoin="round"></path>
+            <path class="sprout__leaf sprout__leaf--right" d="M80 114C118 114 140 84 128 50C88 46 74 78 80 114Z" fill="#58cc02" stroke="#46b30a" stroke-width="5" stroke-linejoin="round"></path>
+            <circle class="sprout__bud" cx="80" cy="70" r="13" fill="#ffc800" stroke="#46b30a" stroke-width="5"></circle>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ===== 본문 ===== -->
+      <main class="main">
+
+        <section>
+          <h2 class="panel-title"><span class="num">1</span>주요 경험</h2>
+          <div class="card">
+            <ul class="list">
+              <li>휴먼AI공학전공</li>
+              <li>AI 챗봇 · 강화학습 · 뇌파 관련 프로젝트</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="panel-title"><span class="num">2</span>AI에게 맡기고 싶은 일</h2>
+          <div class="card">
+            <p>이번 활동을 잘 배워서 아버지 세금계산서를 제 대신 발행해 줄 수 있는 AI Agent를 만들고 싶습니다.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="panel-title"><span class="num">3</span>만들고 싶은 앱</h2>
+          <div class="card">
+            <p>AI 안경으로 뇌파를 측정할 수 있는 시대가 오면, 심박수처럼 내 몸 상태를 알 수 있듯이 실시간 뇌파로 지금 내 기분이나 컨디션도 알 수 있습니다. 이걸로 내 상태를 바로 알려 주고, 소개팅도 도와주는 앱을 만들어 보고 싶습니다.</p>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="button-primary" type="button">발표 시작하기</button>
+          <button class="button-secondary" type="button">새 질문 입력하기</button>
+        </div>
+
+      </main>
+
+      <footer class="footer">
+        <span>새싹 링고 v2 · AI 프롬프트 로그 기반 듀오링고식 데일리 퀴즈</span>
+        <span class="fun">문경수 자기소개 올려줘 · 파이팅!</span>
+      </footer>
+
+    </div>
+  </div>
 </body>
 </html>
