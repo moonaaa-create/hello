@@ -349,11 +349,109 @@
 
   body.is-presentation .deck-controls { display: flex; }
 
+  @media (max-width: 900px) {
+    .slide-1 .card p {
+      font-size: 22px;
+      line-height: 1.45;
+    }
+    .slide-1 .card .card-label h2 {
+      font-size: 22px;
+    }
+    .slide-1 .card .card-num {
+      width: 28px;
+      height: 28px;
+      font-size: 22px;
+    }
+    .slide-1 .change-row .now,
+    .slide-1 .change-row .to {
+      font-size: 20px;
+    }
+    .slide-1 .change-row .arrow {
+      font-size: 20px;
+    }
+    .slide-1 .change-row .desc {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body {
+      font-size: 18px;
+    }
+    .slide {
+      padding: 8px;
+      gap: 6px;
+    }
+    .slide-1 .card {
+      padding: 12px;
+    }
+    .slide-1 .card p {
+      font-size: 17px;
+      line-height: 1.4;
+    }
+    .slide-1 .card .card-label h2 {
+      font-size: 18px;
+    }
+    .slide-1 .card .card-num {
+      width: 24px;
+      height: 24px;
+      font-size: 18px;
+    }
+    .slide-1 .card .card-label {
+      margin-bottom: 8px;
+    }
+    .slide-1 .change-row {
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      gap: 6px;
+    }
+    .slide-1 .change-row .now,
+    .slide-1 .change-row .to {
+      font-size: 16px;
+      min-width: 50px;
+    }
+    .slide-1 .change-row .arrow {
+      font-size: 18px;
+    }
+    .slide-1 .change-row .desc {
+      font-size: 14px;
+      margin-left: 0;
+      flex: 0 0 100%;
+      margin-top: 2px;
+    }
+    .slide-1 .spacer {
+      min-height: 12px;
+    }
+    .header {
+      padding: 6px 12px;
+    }
+    .header h1 {
+      font-size: 20px;
+    }
+    .header .subtitle {
+      font-size: 16px;
+    }
+    .header-logo {
+      width: 40px;
+    }
+  }
+
   @media (max-width: 480px) {
     .usecase-table table { font-size: 12px; min-width: 380px; }
     .usecase-table th, .usecase-table td { padding: 4px 6px; }
     .system-flow h2 { font-size: 17px; }
     body.is-presentation .slide { padding: 12px 14px; }
+    .slide-1 .card p {
+      font-size: 15px;
+    }
+    .slide-1 .card .card-label h2 {
+      font-size: 16px;
+    }
+    .slide-1 .card .card-num {
+      width: 20px;
+      height: 20px;
+      font-size: 15px;
+    }
   }
   /* 카드1·2: 상단 영역 — 글씨·패딩 확대 */
   .slide-1 .card:nth-child(1),
