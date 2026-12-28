@@ -7,3 +7,6 @@ github-publish/
 
 # 작업 내부 파일
 .solar-work/
+
+# 작업 내부 파일
+tmp-images/
