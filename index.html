@@ -177,7 +177,7 @@
     }
     .list li {
       position: relative;
-      padding: 12px 14px 12px 38px;
+      padding: 12px 14px;
       background: var(--green-pale);
       border: 2px solid var(--line);
       border-radius: 12px;
@@ -187,16 +187,7 @@
       word-break: keep-all;
     }
     .list li::before {
-      content: "";
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--green);
-      border: 2px solid var(--line);
+      content: none;
     }
 
     .note {
