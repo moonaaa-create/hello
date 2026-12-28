@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이번 주 점심 메뉴 후보</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #5b6770;
+    --line: #d9dee3;
+    --accent: #2f6f5e;
+    --bg: #f6f8f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 28px 28px;
+    box-shadow: 0 6px 20px rgba(31, 41, 51, 0.06);
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .period {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+  }
+  caption {
+    text-align: left;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-bottom: 10px;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: #eef3f1;
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: #fafbfa; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.day { white-space: nowrap; font-weight: 700; }
+  td.date { white-space: nowrap; color: var(--muted); }
+  .note {
+    margin: 24px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  @media (max-width: 560px) {
+    main { padding: 24px 18px 20px; }
+    th, td { padding: 10px 8px; font-size: 0.9rem; }
+    thead th { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>이번 주 점심 메뉴 후보</h1>
+  <p class="period">2026년 12월 21일(월) ~ 12월 27일(일)</p>
+
+  <table>
+    <caption>평일 점심 후보 5개</caption>
+    <thead>
+      <tr>
+        <th scope="col">요일</th>
+        <th scope="col">날짜</th>
+        <th scope="col">메뉴 후보</th>
+        <th scope="col">설명</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="day">월</td>
+        <td class="date">12/21</td>
+        <td>김치찌개 백반</td>
+        <td>돼지고기 김치찌개, 계란말이, 잡곡밥</td>
+      </tr>
+      <tr>
+        <td class="day">화</td>
+        <td class="date">12/22</td>
+        <td>돈코츠 라멘</td>
+        <td>진한 돼지 육수, 차슈, 숙주</td>
+      </tr>
+      <tr>
+        <td class="day">수</td>
+        <td class="date">12/23</td>
+        <td>야채 비빔밥</td>
+        <td>나물 비빔밥, 된장국</td>
+      </tr>
+      <tr>
+        <td class="day">목</td>
+        <td class="date">12/24</td>
+        <td>카레라이스</td>
+        <td>일본식 카레, 돈가스</td>
+      </tr>
+      <tr>
+        <td class="day">금</td>
+        <td class="date">12/25</td>
+        <td>초밥 세트</td>
+        <td>모둠 초밥, 미소국</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">위 5개 후보 중 입맛에 맞는 메뉴와 요일을 골라 드시면 됩니다.</p>
+</main>
+</body>
+</html>

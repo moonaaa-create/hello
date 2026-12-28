@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자기소개 | 문경수</title>
+<style>
+  :root {
+    --brand: #5B52FF;
+    --brand-strong: #4D34F4;
+    --lime: #D2FF95;
+    --ink: #0F172A;
+    --ink-soft: #334155;
+    --muted: #64748B;
+    --line: #E2E8F0;
+    --canvas: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: clamp(1.25rem, 1.3vw + 1rem, 1.75rem);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--lime); color: #0F172A; }
+
+  .bg-emoji {
+    position: fixed;
+    z-index: 0;
+    font-size: clamp(9rem, 24vw, 24rem);
+    line-height: 1;
+    opacity: 0.07;
+    pointer-events: none;
+    user-select: none;
+  }
+  .bg-emoji--one { top: 6%; left: -3%; transform: rotate(-8deg); }
+  .bg-emoji--two { top: 42%; right: -5%; transform: rotate(10deg); opacity: 0.06; }
+  .bg-emoji--three { bottom: 14%; left: 6%; transform: rotate(-6deg); opacity: 0.08; }
+  .bg-emoji--four { bottom: 22%; right: 10%; opacity: 0.05; }
+  .bg-emoji--five { top: 24%; left: 44%; transform: rotate(6deg); opacity: 0.06; }
+  .bg-emoji--six { top: 68%; left: 52%; transform: rotate(-12deg); opacity: 0.06; }
+  .bg-emoji--seven { top: 82%; right: 7%; transform: rotate(8deg); opacity: 0.05; }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    background: var(--canvas);
+    color: var(--ink);
+    padding: clamp(56px, 9vw, 110px) clamp(20px, 6vw, 64px) clamp(40px, 6vw, 72px);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    font-size: clamp(1.1rem, 1.2vw + 0.8rem, 1.4rem);
+    font-weight: 600;
+    color: var(--brand-strong);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: var(--lime);
+    border: 2px solid var(--brand);
+    flex: none;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3.5rem, 7vw + 1.5rem, 6.5rem);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .lead {
+    margin: 24px 0 0;
+    font-size: clamp(1.4rem, 2vw + 1rem, 2.1rem);
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+  .hero-mark {
+    width: clamp(96px, 16vw, 200px);
+    height: 10px;
+    margin: clamp(36px, 5vw, 64px) 0 0;
+    background: var(--brand);
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 64px) clamp(20px, 5vw, 48px) clamp(40px, 6vw, 80px);
+  }
+  section {
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(28px, 4vw, 48px);
+    margin: 0 0 22px;
+  }
+  section:last-of-type { margin-bottom: 0; }
+  h2 {
+    margin: 0 0 18px;
+    font-size: clamp(1.8rem, 2.6vw + 1rem, 2.7rem);
+    line-height: 1.4;
+    font-weight: 800;
+    color: var(--brand-strong);
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.4vw + 1rem, 1.7rem);
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.2em;
+  }
+  li {
+    margin: 0 0 4px;
+    font-size: clamp(1.25rem, 1.4vw + 1rem, 1.7rem);
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  li:last-child { margin-bottom: 0; }
+
+  .closing {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 48px) clamp(48px, 7vw, 88px);
+    text-align: center;
+    font-size: clamp(1.1rem, 1.2vw + 0.8rem, 1.4rem);
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    section { padding: clamp(32px, 3.5vw, 52px); }
+  }
+
+  @media print {
+    body { font-size: 12pt; }
+    .hero { border-bottom: 0; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-emoji bg-emoji--one" aria-hidden="true">✨</div>
+  <div class="bg-emoji bg-emoji--two" aria-hidden="true">🧠</div>
+  <div class="bg-emoji bg-emoji--three" aria-hidden="true">💘</div>
+  <div class="bg-emoji bg-emoji--four" aria-hidden="true">🤖</div>
+  <div class="bg-emoji bg-emoji--five" aria-hidden="true">⚡</div>
+  <div class="bg-emoji bg-emoji--six" aria-hidden="true">⚽</div>
+  <div class="bg-emoji bg-emoji--seven" aria-hidden="true">🎾</div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">이름과 소개</p>
+      <h1>문경수</h1>
+      <p class="lead">졸업을 앞두고 있는 4학년 대학생입니다.<br>앞으로 잘 부탁드리겠습니다.</p>
+      
+      <div class="hero-mark" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>주요 경험</h2>
+      <ul>
+        <li>휴먼AI공학전공</li>
+        <li>AI 챗봇 · 강화학습 · 뇌파 관련 프로젝트</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>AI에게 맡기고 싶은 일</h2>
+      <p>이번 활동을 잘 배워서 아버지 세금계산서를 제 대신 발행해 줄 수 있는 AI Agent를 만들고 싶습니다.</p>
+    </section>
+
+    <section>
+      <h2>만들고 싶은 앱</h2>
+      <p>AI 안경으로 뇌파를 측정할 수 있는 시대가 오면, 심박수처럼 내 몸 상태를 알 수 있듯이 실시간 뇌파로 지금 내 기분이나 컨디션도 알 수 있습니다. 이걸로 내 상태를 바로 알려 주고, 소개팅도 도와주는 앱을 만들어 보고 싶습니다.</p>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <p>감사합니다</p>
+  </footer>
+  <p style="text-align:center;color:var(--muted);font-size:clamp(1.1rem,1.2vw+0.8rem,1.4rem)">문경수 자기소개 올려줘</p>
+</body>
+</html>

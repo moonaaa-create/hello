@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="solar-report">
+<title>주식 관련 작업물 점검 리포트</title>
+<style>
+:root { --ink: #1f2937; --muted: #667085; --line: #e4e7ec; --soft: #f6f7f9; --accent: #2f5fd0; --accent-soft: #eef3fd; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--soft); color: var(--ink); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+.page { max-width: 860px; margin: 28px auto; padding: 48px 56px 56px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.report-head { padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.report-head p { margin: 8px 0 0; color: #344054; }
+h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.3; letter-spacing: -0.01em; }
+h2 { margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.4; }
+h3 { margin: 26px 0 8px; font-size: 17px; line-height: 1.45; }
+h4, h5, h6 { margin: 20px 0 6px; font-size: 15.5px; color: #344054; }
+p { margin: 10px 0; }
+ul, ol { margin: 10px 0; padding-left: 1.4em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--soft); font: 0.9em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { margin: 14px 0; padding: 14px 16px; border-radius: 8px; background: #111827; color: #f3f4f6; overflow-x: auto; }
+pre code { padding: 0; background: none; color: inherit; font-size: 13.5px; white-space: pre; overflow-wrap: normal; word-break: normal; }
+img { max-width: 100%; height: auto; }
+.table-wrap { margin: 14px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--soft); font-weight: 700; border-bottom: 1px solid #cfd4dc; }
+tbody tr:last-child td { border-bottom: 0; }
+table.dense { font-size: 13.5px; }
+table.dense th, table.dense td { padding: 8px 9px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+.nw { white-space: nowrap; }
+.long { min-width: 16em; }
+td:not(.nw):not(.long) { min-width: 8em; }
+.note { margin: 14px 0; padding: 12px 16px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--accent-soft); }
+.note p { margin: 4px 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+.kpi-label { color: var(--muted); font-size: 13px; }
+.kpi-value { margin-top: 2px; font-size: 23px; font-weight: 700; line-height: 1.35; }
+.kpi-long { font-size: 18px; }
+.kpi-note { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.chart { margin: 18px 0; padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.chart figcaption { margin-bottom: 8px; font-size: 14.5px; font-weight: 700; }
+.chart svg { display: block; width: 100%; height: auto; }
+.toc { margin: 16px 0; padding: 12px 18px; border-radius: 8px; background: var(--soft); }
+.toc ul { margin: 0; padding-left: 0; list-style: none; }
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .page { margin: 0; padding: 26px 18px 34px; border: 0; border-radius: 0; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 19px; margin-top: 32px; }
+}
+@page { size: A4; margin: 18mm; }
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .page { max-width: none; margin: 0; padding: 0; border: 0; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  tr, figure, .chart, .kpi, .note, pre, img { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 9.5pt; }
+  .nw { white-space: normal; }
+  .long, td:not(.nw):not(.long) { min-width: 0; }
+  pre { white-space: pre-wrap; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="report-head"><h1 id="s1">주식 관련 작업물 점검 리포트</h1><p>2026년 12월 22일 10:20 KST 기준 | 점검 대상: <code>stock-agent/</code> 도구와 <code>kakao-split-analysis.md</code>·<code>kakao-split-analysis.html</code></p><p>세 서브에이전트가 서로 겹치지 않는 세 갈래 작업을 동시에 수행했습니다. 주식 도구의 실제 실행과 오류 처리, 카카오 분석 문서의 수치·인용 정합성, 원본 마크다운과 HTML의 내용 일치 여부를 각각 확인했습니다. 산술적으로 뚜렷한 오류는 12월 21일 등락률 한 건이고, 나머지는 서술 구조와 인용을 분명히 하면 되는 항목입니다.</p><div class="kpis"><div class="kpi"><div class="kpi-label">점검 갈래</div><div class="kpi-value">3개</div><div class="kpi-note">도구 실행·문서 수치·원본 대조</div></div><div class="kpi"><div class="kpi-label">실행 조회</div><div class="kpi-value">5건</div><div class="kpi-note">종목 3건, 실패 2건</div></div><div class="kpi"><div class="kpi-label">산술 오류</div><div class="kpi-value">1건</div><div class="kpi-note">12월 21일 +3.76%</div></div><div class="kpi"><div class="kpi-label">HTML 표시 차이</div><div class="kpi-value">6건</div><div class="kpi-note">데이터 손실은 없음</div></div></div></header><section><h2 id="s2">1. 점검 범위와 방법</h2><p>세 갈래로 나눠 동시에 맡겼습니다.</p><ul><li>주식 도구 점검: <code>stock-agent/agent.md</code>의 규칙과 <code>stock_agent.py</code> 동작을 확인하고, 실제 명령 다섯 개를 실행했습니다.</li><li>분석 문서 검토: <code>kakao-split-analysis.md</code>의 날짜·비율·주식수·재무 수치·등락률을 검산하고, 인용이 붙은 주장과 없는 주장을 구분했습니다.</li><li>원본·HTML 대조: 같은 문서의 <code>.md</code>와 <code>.html</code>을 문단·표·차트·링크 단위로 비교하고, 분할 배분을 다시 계산했습니다.</li></ul><p>세 작업 모두 읽기 전용이었고, 어떤 파일도 수정하지 않았습니다. 결과는 서로 대조해 확인했습니다.</p></section><section><h2 id="s3">2. 주식 도구 실행 결과</h2><p>실제 실행 결과는 다음과 같습니다. 종목 조회의 확인 시각은 2026년 12월 22일 10:18 KST입니다.</p><div class="table-wrap"><table><thead><tr><th class="nw">입력</th><th class="nw">결과</th><th class="num nw">종료 코드</th><th class="nw">비고</th></tr></thead><tbody><tr><td class="nw"><code>삼성전자</code></td><td>현재가 180,100원 (전일 대비 -5,500원, -2.96%)</td><td class="num nw">0</td><td class="nw">확인 시각·출처 표시됨</td></tr><tr><td class="nw"><code>000660</code></td><td>현재가 1,198,000원 (전일 대비 -49,000원, -3.93%)</td><td class="num nw">0</td><td class="nw">코드 입력도 정상</td></tr><tr><td class="nw"><code>현대차</code></td><td>현재가 320,000원 (전일 대비 +6,000원, +1.91%)</td><td class="num nw">0</td><td class="nw">이름 입력도 정상</td></tr><tr><td class="nw"><code>없는종목</code></td><td class="long">찾지 못했습니다. 이유: 종목 이름과 종목 코드 목록에서 찾지 못했습니다.</td><td class="num nw">2</td><td class="nw">규칙에 맞는 실패 처리</td></tr><tr><td class="nw"><code>999999</code></td><td class="long">찾지 못했습니다. 이유: 시세 서버에 연결하지 못했습니다.</td><td class="num nw">2</td><td class="nw">메시지가 부정확함</td></tr></tbody></table></div><p>세 종목 모두 장중이라 &quot;현재가&quot;로 표시되었고, 확인 시각과 출처가 붙었습니다. 없는 종목은 종료 코드 2와 함께 이유를 출력해 규칙과 맞습니다.</p><aside class="note"><p><code>999999</code>는 존재하지 않는 코드인데 &quot;시세 서버에 연결하지 못했습니다&quot;로 나옵니다. 서버가 409를 반환한 경우를 연결 오류로 보여 주는 문구라서, &quot;종목 코드를 찾지 못했습니다&quot;나 &quot;조회하지 못했습니다&quot;로 나누는 편이 정확합니다.</p></aside><p>코드에서는 두 가지 수정이 필요해 보입니다.</p><ul><li><code>stock_agent.py</code> 93~94행은 <code>URLError</code>(HTTP 오류를 포함)를 모두 &quot;시세 서버에 연결하지 못했습니다&quot;로 처리합니다. 409 같은 응답과 실제 네트워크 오류를 구분하려면 <code>HTTPError</code>를 별도로 처리해야 합니다.</li><li>107행의 <code>data[&quot;closePrice&quot;]</code>와 118행의 <code>float(ratio)</code>는 값이 없거나 숫자가 아니면 <code>KeyError</code>/<code>ValueError</code> 트레이스백과 종료 코드 1로 떨어집니다. <code>main</code>이 잡는 예외는 <code>LookupError</code>뿐이라, 이 경우도 &quot;찾지 못했습니다&quot; 형태의 안내로 바꾸는 편이 안전합니다.</li></ul></section><section><h2 id="s4">3. 카카오 분석 문서 수치 검토</h2><p><code>kakao-split-analysis.md</code>(96행)와 같은 내용의 HTML을 대상으로 검산했습니다. 분할 비율 합, 100주·500주 배정, AI 손실 누적, 3분기 영업이익률, 별도 영업이익 증가율은 모두 맞습니다.</p><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="nw">문서 값</th><th class="nw">검산</th><th class="nw">판정</th></tr></thead><tbody><tr><td class="nw">분할 비율 합</td><td>0.6112614 + 0.3887386</td><td class="nw">1.0000000</td><td class="nw">맞음</td></tr><tr><td class="nw">100주 배정</td><td class="nw">61.13주 / 38.87주</td><td>61.12614 / 38.87386, 합 100.00</td><td class="nw">맞음</td></tr><tr><td class="nw">500주 배정</td><td class="nw">305.63주 / 194.37주</td><td>305.6307 / 194.3693, 합 500.00</td><td class="nw">맞음</td></tr><tr><td class="nw">AI 손실 누적</td><td class="nw">550 + 570 + 640</td><td class="nw">1,760억 원</td><td class="nw">맞음</td></tr><tr><td class="nw">3분기 영업이익률</td><td class="nw">2,403 / 20,867</td><td class="nw">11.52% → 11.5%</td><td class="nw">맞음</td></tr><tr><td class="nw">별도 영업이익 증가</td><td class="nw">1,820억 vs 1,460억</td><td class="nw">+24.66% → 25%</td><td class="nw">맞음</td></tr><tr><td class="nw">12월 22일 등락</td><td class="nw">30,600 vs 30,350</td><td>+250원, +0.824% → +0.82%</td><td class="nw">맞음</td></tr><tr><td class="nw">12월 21일 등락</td><td>30,350 vs 29,450, +3.76%</td><td class="nw">+900원, +3.06%</td><td class="nw">틀림</td></tr></tbody></table></div><p>가장 중요한 문제는 12월 21일 상승률입니다. 12월 18일 종가 29,450원에서 12월 21일 30,350원으로 오르면 상승액은 900원, 상승률은 3.06%입니다. +3.76%가 되려면 12월 18일 종가가 약 29,250원이어야 합니다. 외부 보도에서도 12월 18일 종가가 29,250원(+1,100원, +3.76%)이라는 자료와 29,450원(+500원, +1.73%)이라는 자료가 갈립니다. 따라서 29,450원을 유지하면 +3.06%로, 29,250원을 유지하면 +3.76%로 맞춰야 하고, 어느 쪽을 택했는지 밝혀야 합니다. 12월 17일 종가도 문서 차트는 29,100원인데, 카카오 IR 일별 데이터는 정규장 종가 28,950원, 29,100원은 20시 마감으로 보여 &quot;종가&quot; 기준을 확인할 필요가 있습니다.</p><p>서술에서 분명히 하면 되는 항목도 있습니다.</p><ul><li>사업부문 합산: 플랫폼 12,350억 원, 톡비즈 6,329억 원, 커머스 2,413억 원, 콘텐츠 8,517억 원을 그대로 더하면 29,609억 원으로 총매출 20,867억 원과 8,742억 원 차이가 납니다. 실제로는 플랫폼 12,350억 원이 톡비즈 6,329억 원과 플랫폼 기타 6,021억 원으로 이루어지고, 커머스 2,413억 원은 톡비즈의 하위 항목입니다. 그래서 12,350억 원 + 8,517억 원 = 20,867억 원이 맞습니다. 문서에 &quot;플랫폼 기타 6,021억 원&quot;과 항목 계층을 넣으면 오해가 줄어듭니다.</li><li>자사주 매입·소각: 전체 계획이 3,000억 원이라면 1,500억 원은 11월 27일 취득해 12월 8일 전량 소각을 마쳤고, 나머지 1,500억 원만 분할 후 2027년 안에 집행될 예정입니다. 문서는 &quot;분할 후 1,500억 원 규모&quot;라고만 써서 총액이 1,500억 원처럼 읽힐 수 있으니 &quot;나머지 1,500억 원&quot;으로 쓰는 편이 정확합니다.</li><li>카카오X 목표: 2030년 연결 매출 10조 원 이상과 주요 사업 매출의 연평균 성장률 13.3%라는 두 가지 목표가 함께 제시됩니다. 문서의 &quot;주요 사업 매출 10조 원&quot;은 기준을 연결한 표현이 아니므로 &quot;연결 매출 10조 원 이상&quot;으로 고쳐야 합니다.</li><li>12월 22일 수급: 외국인 903억 원 순매도와 기관 854억 원 순매도를 합하면 1,757억 원 순매도인데, 개인 순매수는 1,672억 원입니다. 85억 원 차이는 기타법인 등 문서에 없는 주체에서 나온 것으로 보이나 확인되지 않았습니다. 합계를 맞출 주체를 밝히거나 차이를 각주로 설명해야 합니다.</li></ul><p>인용 표기는 일부 비어 있습니다. 12월 18일 기준 PER 34.24배·PBR 1.10배·시가총액 13조 464억 원, 2030년 EBITDA 2조 원과 AI 매출 1조 원 목표, 2027년 수익화 검증과 2028년 손익분기점 목표 문장에는 출처가 붙어 있지 않습니다. 이 항목들은 외부 확인이 더 필요합니다. 반면 12월 18일 외국인 소진율 28.29%는 카카오 IR의 0.282932058과 일치합니다.</p></section><section><h2 id="s5">4. 원본과 HTML 대조</h2><p><code>.md</code>와 <code>.html</code>의 본문은 일치합니다. 문단 20개, 표 3개, 차트 2개, 링크 17개가 모두 대응하고, 데이터 값의 손실이나 깨진 부분은 없습니다. 표시 차이 6가지는 다음과 같습니다.</p><div class="table-wrap"><table><thead><tr><th class="nw">항목</th><th class="nw">차이</th><th class="nw">영향</th></tr></thead><tbody><tr><td class="nw">문단 공백</td><td>9개 문단에서 인용 링크 앞뒤와 마침표 앞 공백이 다름</td><td class="nw">내용·숫자에는 영향 없음</td></tr><tr><td class="nw">차트 1</td><td>HTML SVG에 x축 분기 표기가 없고 범례만 있음</td><td class="nw">데이터 매핑은 맞음</td></tr><tr><td class="nw">차트 2</td><td>마지막 날짜 라벨이 <code>2026-12-22 09…</code>로 잘림</td><td class="nw">값 30,600은 유지됨</td></tr><tr><td class="nw">본문 형식</td><td>HTML 본문이 12,648자 한 줄</td><td class="nw">렌더링에는 문제 없음</td></tr><tr><td class="nw">숨은 원본</td><td class="long"><code>&lt;script type=&quot;text/markdown&quot;&gt;</code>에 원문이 있고 첫 줄 주석이 이스케이프됨</td><td class="nw">화면에는 표시되지 않음</td></tr><tr><td class="nw">미사용 CSS</td><td><code>.note</code>, <code>.kpi</code>, <code>.toc</code>, <code>.dense</code> 등 정의가 쓰이지 않음</td><td class="nw">렌더링에는 영향 없음</td></tr></tbody></table></div><p>분할 배분은 다음과 같이 검산됩니다.</p><div class="table-wrap"><table><thead><tr><th class="num nw">기준</th><th class="nw">카카오X</th><th class="nw">카카오AI</th><th class="num nw">합</th><th class="nw">실제 정수 주</th><th class="nw">현금 몫</th></tr></thead><tbody><tr><td class="num nw">100주</td><td class="nw">61.12614 → 61.13</td><td class="nw">38.87386 → 38.87</td><td class="num nw">100.0000000</td><td class="nw">61+38=99</td><td class="nw">1.00000주 상당</td></tr><tr><td class="num nw">500주</td><td class="nw">305.6307 → 305.63</td><td class="nw">194.3693 → 194.37</td><td class="num nw">500.0000000</td><td class="nw">305+194=499</td><td class="nw">1.00000주 상당</td></tr></tbody></table></div><p>1주당 비율의 합은 1.0000000이고, 100주는 61주와 38주를 받은 뒤 나머지 1주 상당이 현금이 되며, 500주는 305주와 194주를 받은 뒤 나머지 1주 상당이 현금이 됩니다. 문서의 설명은 이 구조와 맞습니다. 12월 21일 +3.76%는 <code>.md</code>와 <code>.html</code> 모두에 동일하게 있어서 변환 문제가 아니라 원본 작성 문제입니다.</p></section><section><h2 id="s6">5. 종합 의견과 권장 수정</h2><p>수정이 필요한 항목을 우선순위로 나누면 다음과 같습니다.</p><ol><li>12월 21일 등락률과 12월 18일 종가를 먼저 확정합니다. 29,450원을 유지하면 +3.06%로, 29,250원을 유지하면 +3.76%로 맞추고, 본문과 차트·표의 종가를 같은 값으로 통일합니다.</li><li>사업부문 표에 &quot;플랫폼 기타 6,021억 원&quot;과 커머스-톡비즈 계층을 명시해, 네 항목을 단순 합산해도 총매출과 맞는지 보여 줍니다.</li><li>자사주 매입·소각은 &quot;전체 3,000억 원 중 1,500억 원은 완료, 나머지 1,500억 원은 분할 후&quot;로 고칩니다. 카카오X 목표는 &quot;연결 매출 10조 원 이상, 주요 사업 매출 연평균 13.3% 성장&quot;으로 기준을 나눕니다.</li><li>12월 22일 수급의 85억 원 차이를 기타법인 등으로 설명하거나 각주로 남깁니다.</li><li>PER·PBR·시가총액, EBITDA 2조 원·AI 매출 1조 원, 2027~2028년 목표 문장에 출처를 추가합니다.</li><li><code>stock_agent.py</code>는 <code>HTTPError</code>를 별도 처리하고, <code>closePrice</code>·<code>fluctuationsRatio</code> 결측·비정상 값도 <code>LookupError</code>로 바꿔 종료 코드 1의 트레이스백을 없앱니다. 999999 같은 코드 조회에는 &quot;종목 코드를 찾지 못했습니다&quot;가 더 정확합니다.</li><li>HTML의 차트 축 라벨과 날짜 표시, 숨은 원본의 이스케이프는 선택 사항으로 다듬으면 됩니다. 데이터 손실은 없습니다.</li></ol></section><section><h2 id="s7">6. 한계와 확인 필요 사항</h2><ul><li>12월 22일 09:46 현재가와 12월 16일·22일 수급 금액은 장중 잠정치라 외부 확정치와 다를 수 있습니다.</li><li>12월 18일 종가는 출처가 29,250원과 29,450원으로 갈려, 어느 쪽을 기준으로 삼을지 정해야 합니다.</li><li>전년 동기 수치가 없는 증감률(+6.3%, +7.4%, +17%, +12.7%, +16%, -6%)과 PER 34.24배·PBR 1.10배·시가총액 13조 464억 원은 기준 데이터가 없어 독립 검산하지 않았습니다.</li><li>2030년 목표, 카카오모빌리티 지분 57.18%, 자사주 1,500억 원의 집행 시점 등은 문서와 보도에 근거한 값으로, 원 공시와 대조해 확인하는 것이 좋습니다.</li><li>이번 점검은 파일과 실행 결과를 읽기 전용으로 확인한 것이며, 투자 판단이나 권유를 포함하지 않습니다.</li></ul></section>
+</main>
+<script type="text/markdown" id="report-source">
+<\!-- request: 아무 테스크나 여러 서브에이전트 불러서 수행하도록 동작해 -->
+
+# 주식 관련 작업물 점검 리포트
+
+2026년 12월 22일 10:20 KST 기준 | 점검 대상: `stock-agent/` 도구와 `kakao-split-analysis.md`·`kakao-split-analysis.html`
+
+세 서브에이전트가 서로 겹치지 않는 세 갈래 작업을 동시에 수행했습니다. 주식 도구의 실제 실행과 오류 처리, 카카오 분석 문서의 수치·인용 정합성, 원본 마크다운과 HTML의 내용 일치 여부를 각각 확인했습니다. 산술적으로 뚜렷한 오류는 12월 21일 등락률 한 건이고, 나머지는 서술 구조와 인용을 분명히 하면 되는 항목입니다.
+
+```kpi
+| 점검 | 결과 | 비고 |
+|---|---|---|
+| 점검 갈래 | 3개 | 도구 실행·문서 수치·원본 대조 |
+| 실행 조회 | 5건 | 종목 3건, 실패 2건 |
+| 산술 오류 | 1건 | 12월 21일 +3.76% |
+| HTML 표시 차이 | 6건 | 데이터 손실은 없음 |
+```
+
+## 1. 점검 범위와 방법
+
+세 갈래로 나눠 동시에 맡겼습니다.
+
+- 주식 도구 점검: `stock-agent/agent.md`의 규칙과 `stock_agent.py` 동작을 확인하고, 실제 명령 다섯 개를 실행했습니다.
+- 분석 문서 검토: `kakao-split-analysis.md`의 날짜·비율·주식수·재무 수치·등락률을 검산하고, 인용이 붙은 주장과 없는 주장을 구분했습니다.
+- 원본·HTML 대조: 같은 문서의 `.md`와 `.html`을 문단·표·차트·링크 단위로 비교하고, 분할 배분을 다시 계산했습니다.
+
+세 작업 모두 읽기 전용이었고, 어떤 파일도 수정하지 않았습니다. 결과는 서로 대조해 확인했습니다.
+
+## 2. 주식 도구 실행 결과
+
+실제 실행 결과는 다음과 같습니다. 종목 조회의 확인 시각은 2026년 12월 22일 10:18 KST입니다.
+
+| 입력 | 결과 | 종료 코드 | 비고 |
+|---|---|---|---|
+| `삼성전자` | 현재가 180,100원 (전일 대비 -5,500원, -2.96%) | 0 | 확인 시각·출처 표시됨 |
+| `000660` | 현재가 1,198,000원 (전일 대비 -49,000원, -3.93%) | 0 | 코드 입력도 정상 |
+| `현대차` | 현재가 320,000원 (전일 대비 +6,000원, +1.91%) | 0 | 이름 입력도 정상 |
+| `없는종목` | 찾지 못했습니다. 이유: 종목 이름과 종목 코드 목록에서 찾지 못했습니다. | 2 | 규칙에 맞는 실패 처리 |
+| `999999` | 찾지 못했습니다. 이유: 시세 서버에 연결하지 못했습니다. | 2 | 메시지가 부정확함 |
+
+세 종목 모두 장중이라 "현재가"로 표시되었고, 확인 시각과 출처가 붙었습니다. 없는 종목은 종료 코드 2와 함께 이유를 출력해 규칙과 맞습니다.
+
+> `999999`는 존재하지 않는 코드인데 "시세 서버에 연결하지 못했습니다"로 나옵니다. 서버가 409를 반환한 경우를 연결 오류로 보여 주는 문구라서, "종목 코드를 찾지 못했습니다"나 "조회하지 못했습니다"로 나누는 편이 정확합니다.
+
+코드에서는 두 가지 수정이 필요해 보입니다.
+
+- `stock_agent.py` 93~94행은 `URLError`(HTTP 오류를 포함)를 모두 "시세 서버에 연결하지 못했습니다"로 처리합니다. 409 같은 응답과 실제 네트워크 오류를 구분하려면 `HTTPError`를 별도로 처리해야 합니다.
+- 107행의 `data["closePrice"]`와 118행의 `float(ratio)`는 값이 없거나 숫자가 아니면 `KeyError`/`ValueError` 트레이스백과 종료 코드 1로 떨어집니다. `main`이 잡는 예외는 `LookupError`뿐이라, 이 경우도 "찾지 못했습니다" 형태의 안내로 바꾸는 편이 안전합니다.
+
+## 3. 카카오 분석 문서 수치 검토
+
+`kakao-split-analysis.md`(96행)와 같은 내용의 HTML을 대상으로 검산했습니다. 분할 비율 합, 100주·500주 배정, AI 손실 누적, 3분기 영업이익률, 별도 영업이익 증가율은 모두 맞습니다.
+
+| 항목 | 문서 값 | 검산 | 판정 |
+|---|---|---|---|
+| 분할 비율 합 | 0.6112614 + 0.3887386 | 1.0000000 | 맞음 |
+| 100주 배정 | 61.13주 / 38.87주 | 61.12614 / 38.87386, 합 100.00 | 맞음 |
+| 500주 배정 | 305.63주 / 194.37주 | 305.6307 / 194.3693, 합 500.00 | 맞음 |
+| AI 손실 누적 | 550 + 570 + 640 | 1,760억 원 | 맞음 |
+| 3분기 영업이익률 | 2,403 / 20,867 | 11.52% → 11.5% | 맞음 |
+| 별도 영업이익 증가 | 1,820억 vs 1,460억 | +24.66% → 25% | 맞음 |
+| 12월 22일 등락 | 30,600 vs 30,350 | +250원, +0.824% → +0.82% | 맞음 |
+| 12월 21일 등락 | 30,350 vs 29,450, +3.76% | +900원, +3.06% | 틀림 |
+
+가장 중요한 문제는 12월 21일 상승률입니다. 12월 18일 종가 29,450원에서 12월 21일 30,350원으로 오르면 상승액은 900원, 상승률은 3.06%입니다. +3.76%가 되려면 12월 18일 종가가 약 29,250원이어야 합니다. 외부 보도에서도 12월 18일 종가가 29,250원(+1,100원, +3.76%)이라는 자료와 29,450원(+500원, +1.73%)이라는 자료가 갈립니다. 따라서 29,450원을 유지하면 +3.06%로, 29,250원을 유지하면 +3.76%로 맞춰야 하고, 어느 쪽을 택했는지 밝혀야 합니다. 12월 17일 종가도 문서 차트는 29,100원인데, 카카오 IR 일별 데이터는 정규장 종가 28,950원, 29,100원은 20시 마감으로 보여 "종가" 기준을 확인할 필요가 있습니다.
+
+서술에서 분명히 하면 되는 항목도 있습니다.
+
+- 사업부문 합산: 플랫폼 12,350억 원, 톡비즈 6,329억 원, 커머스 2,413억 원, 콘텐츠 8,517억 원을 그대로 더하면 29,609억 원으로 총매출 20,867억 원과 8,742억 원 차이가 납니다. 실제로는 플랫폼 12,350억 원이 톡비즈 6,329억 원과 플랫폼 기타 6,021억 원으로 이루어지고, 커머스 2,413억 원은 톡비즈의 하위 항목입니다. 그래서 12,350억 원 + 8,517억 원 = 20,867억 원이 맞습니다. 문서에 "플랫폼 기타 6,021억 원"과 항목 계층을 넣으면 오해가 줄어듭니다.
+- 자사주 매입·소각: 전체 계획이 3,000억 원이라면 1,500억 원은 11월 27일 취득해 12월 8일 전량 소각을 마쳤고, 나머지 1,500억 원만 분할 후 2027년 안에 집행될 예정입니다. 문서는 "분할 후 1,500억 원 규모"라고만 써서 총액이 1,500억 원처럼 읽힐 수 있으니 "나머지 1,500억 원"으로 쓰는 편이 정확합니다.
+- 카카오X 목표: 2030년 연결 매출 10조 원 이상과 주요 사업 매출의 연평균 성장률 13.3%라는 두 가지 목표가 함께 제시됩니다. 문서의 "주요 사업 매출 10조 원"은 기준을 연결한 표현이 아니므로 "연결 매출 10조 원 이상"으로 고쳐야 합니다.
+- 12월 22일 수급: 외국인 903억 원 순매도와 기관 854억 원 순매도를 합하면 1,757억 원 순매도인데, 개인 순매수는 1,672억 원입니다. 85억 원 차이는 기타법인 등 문서에 없는 주체에서 나온 것으로 보이나 확인되지 않았습니다. 합계를 맞출 주체를 밝히거나 차이를 각주로 설명해야 합니다.
+
+인용 표기는 일부 비어 있습니다. 12월 18일 기준 PER 34.24배·PBR 1.10배·시가총액 13조 464억 원, 2030년 EBITDA 2조 원과 AI 매출 1조 원 목표, 2027년 수익화 검증과 2028년 손익분기점 목표 문장에는 출처가 붙어 있지 않습니다. 이 항목들은 외부 확인이 더 필요합니다. 반면 12월 18일 외국인 소진율 28.29%는 카카오 IR의 0.282932058과 일치합니다.
+
+## 4. 원본과 HTML 대조
+
+`.md`와 `.html`의 본문은 일치합니다. 문단 20개, 표 3개, 차트 2개, 링크 17개가 모두 대응하고, 데이터 값의 손실이나 깨진 부분은 없습니다. 표시 차이 6가지는 다음과 같습니다.
+
+| 항목 | 차이 | 영향 |
+|---|---|---|
+| 문단 공백 | 9개 문단에서 인용 링크 앞뒤와 마침표 앞 공백이 다름 | 내용·숫자에는 영향 없음 |
+| 차트 1 | HTML SVG에 x축 분기 표기가 없고 범례만 있음 | 데이터 매핑은 맞음 |
+| 차트 2 | 마지막 날짜 라벨이 `2026-12-22 09…`로 잘림 | 값 30,600은 유지됨 |
+| 본문 형식 | HTML 본문이 12,648자 한 줄 | 렌더링에는 문제 없음 |
+| 숨은 원본 | `<script type="text/markdown">`에 원문이 있고 첫 줄 주석이 이스케이프됨 | 화면에는 표시되지 않음 |
+| 미사용 CSS | `.note`, `.kpi`, `.toc`, `.dense` 등 정의가 쓰이지 않음 | 렌더링에는 영향 없음 |
+
+분할 배분은 다음과 같이 검산됩니다.
+
+| 기준 | 카카오X | 카카오AI | 합 | 실제 정수 주 | 현금 몫 |
+|---|---|---|---|---|---|
+| 100주 | 61.12614 → 61.13 | 38.87386 → 38.87 | 100.0000000 | 61+38=99 | 1.00000주 상당 |
+| 500주 | 305.6307 → 305.63 | 194.3693 → 194.37 | 500.0000000 | 305+194=499 | 1.00000주 상당 |
+
+1주당 비율의 합은 1.0000000이고, 100주는 61주와 38주를 받은 뒤 나머지 1주 상당이 현금이 되며, 500주는 305주와 194주를 받은 뒤 나머지 1주 상당이 현금이 됩니다. 문서의 설명은 이 구조와 맞습니다. 12월 21일 +3.76%는 `.md`와 `.html` 모두에 동일하게 있어서 변환 문제가 아니라 원본 작성 문제입니다.
+
+## 5. 종합 의견과 권장 수정
+
+수정이 필요한 항목을 우선순위로 나누면 다음과 같습니다.
+
+1. 12월 21일 등락률과 12월 18일 종가를 먼저 확정합니다. 29,450원을 유지하면 +3.06%로, 29,250원을 유지하면 +3.76%로 맞추고, 본문과 차트·표의 종가를 같은 값으로 통일합니다.
+2. 사업부문 표에 "플랫폼 기타 6,021억 원"과 커머스-톡비즈 계층을 명시해, 네 항목을 단순 합산해도 총매출과 맞는지 보여 줍니다.
+3. 자사주 매입·소각은 "전체 3,000억 원 중 1,500억 원은 완료, 나머지 1,500억 원은 분할 후"로 고칩니다. 카카오X 목표는 "연결 매출 10조 원 이상, 주요 사업 매출 연평균 13.3% 성장"으로 기준을 나눕니다.
+4. 12월 22일 수급의 85억 원 차이를 기타법인 등으로 설명하거나 각주로 남깁니다.
+5. PER·PBR·시가총액, EBITDA 2조 원·AI 매출 1조 원, 2027~2028년 목표 문장에 출처를 추가합니다.
+6. `stock_agent.py`는 `HTTPError`를 별도 처리하고, `closePrice`·`fluctuationsRatio` 결측·비정상 값도 `LookupError`로 바꿔 종료 코드 1의 트레이스백을 없앱니다. 999999 같은 코드 조회에는 "종목 코드를 찾지 못했습니다"가 더 정확합니다.
+7. HTML의 차트 축 라벨과 날짜 표시, 숨은 원본의 이스케이프는 선택 사항으로 다듬으면 됩니다. 데이터 손실은 없습니다.
+
+## 6. 한계와 확인 필요 사항
+
+- 12월 22일 09:46 현재가와 12월 16일·22일 수급 금액은 장중 잠정치라 외부 확정치와 다를 수 있습니다.
+- 12월 18일 종가는 출처가 29,250원과 29,450원으로 갈려, 어느 쪽을 기준으로 삼을지 정해야 합니다.
+- 전년 동기 수치가 없는 증감률(+6.3%, +7.4%, +17%, +12.7%, +16%, -6%)과 PER 34.24배·PBR 1.10배·시가총액 13조 464억 원은 기준 데이터가 없어 독립 검산하지 않았습니다.
+- 2030년 목표, 카카오모빌리티 지분 57.18%, 자사주 1,500억 원의 집행 시점 등은 문서와 보도에 근거한 값으로, 원 공시와 대조해 확인하는 것이 좋습니다.
+- 이번 점검은 파일과 실행 결과를 읽기 전용으로 확인한 것이며, 투자 판단이나 권유를 포함하지 않습니다.</script>
+</body>
+</html>

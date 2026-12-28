@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자기소개 | 문경수</title>
+<style>
+  :root {
+    --brand: #5B52FF;
+    --brand-strong: #4D34F4;
+    --ink: #0F172A;
+    --ink-soft: #1F2933;
+    --muted: #4A5560;
+    --line: #D8DEE4;
+    --canvas: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: clamp(1.15rem, 1.2vw + 0.95rem, 1.6rem);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: #D2FF95; color: #0F172A; }
+
+  .bg-emoji {
+    position: fixed;
+    z-index: 0;
+    font-size: clamp(8rem, 20vw, 18rem);
+    line-height: 1;
+    opacity: 0.09;
+    pointer-events: none;
+    user-select: none;
+  }
+  .bg-emoji--one { top: 6%; left: 1%; transform: rotate(-8deg); }
+  .bg-emoji--two { top: 52%; right: 1%; transform: rotate(10deg); font-size: clamp(7rem, 18vw, 15rem); }
+  .bg-emoji--three { bottom: 6%; left: 12%; transform: rotate(-4deg); opacity: 0.06; }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 40px) clamp(40px, 7vw, 88px);
+  }
+
+  h1 {
+    margin: 18px 0 0;
+    font-size: clamp(2.4rem, 6vw + 1rem, 4rem);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: clamp(1rem, 1vw + 0.7rem, 1.2rem);
+    font-weight: 600;
+    color: var(--brand-strong);
+  }
+  .lead {
+    margin: 20px 0 0;
+    font-size: clamp(1.2rem, 1.4vw + 0.85rem, 1.7rem);
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  section {
+    margin-top: clamp(32px, 5vw, 48px);
+    padding-top: clamp(24px, 4vw, 32px);
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.3rem, 1.6vw + 0.9rem, 1.9rem);
+    line-height: 1.4;
+    font-weight: 800;
+    color: var(--brand-strong);
+    letter-spacing: -0.015em;
+  }
+  p {
+    margin: 0;
+    max-width: 42em;
+    font-size: clamp(1.1rem, 1.1vw + 0.8rem, 1.4rem);
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+  ul {
+    margin: 0;
+    padding-left: 1.3em;
+    max-width: 42em;
+    font-size: clamp(1.1rem, 1.1vw + 0.8rem, 1.4rem);
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+  li + li { margin-top: 4px; }
+
+  .closing {
+    margin-top: clamp(36px, 6vw, 64px);
+    text-align: center;
+    font-size: clamp(1rem, 1vw + 0.6rem, 1.2rem);
+    color: var(--muted);
+  }
+
+  @media print {
+    body { font-size: 11pt; }
+    .bg-emoji { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-emoji bg-emoji--one" aria-hidden="true">✨</div>
+  <div class="bg-emoji bg-emoji--two" aria-hidden="true">🧠</div>
+  <div class="bg-emoji bg-emoji--three" aria-hidden="true">🎾</div>
+
+  <div class="page">
+    <p class="eyebrow">자기소개</p>
+    <h1>문경수</h1>
+    <p class="lead">졸업을 앞두고 있는 4학년 대학생입니다.<br>앞으로 잘 부탁드리겠습니다.</p>
+
+    <section>
+      <h2>주요 경험</h2>
+      <ul>
+        <li>휴먼AI공학전공</li>
+        <li>AI 챗봇 · 강화학습 · 뇌파 관련 프로젝트</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>AI에게 맡기고 싶은 일</h2>
+      <p>이번 활동을 잘 배워서 아버지 세금계산서를 제 대신 발행해 줄 수 있는 AI Agent를 만들고 싶습니다.</p>
+    </section>
+
+    <section>
+      <h2>만들고 싶은 앱</h2>
+      <p>AI 안경으로 뇌파를 측정할 수 있는 시대가 오면, 심박수처럼 내 몸 상태를 알 수 있듯이 실시간 뇌파로 지금 내 기분이나 컨디션도 알 수 있습니다. 이걸로 내 상태를 바로 알려 주고, 소개팅도 도와주는 앱을 만들어 보고 싶습니다.</p>
+    </section>
+
+    <p class="closing">감사합니다</p>
+  </div>
+</body>
+</html>
