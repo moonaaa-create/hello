@@ -459,6 +459,42 @@
     text-underline-offset: 2px;
   }
 
+  .데이터-관리 {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--yellow-light);
+    border: 2px solid var(--yellow);
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  .데이터-관리 h4 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: #9a7d00;
+  }
+
+  .데이터-관리 p {
+    margin: 0 0 10px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .데이터-관리-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .데이터-관리-buttons .btn {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+
+  .파일-입력-hidden {
+    display: none;
+  }
+
   footer {
     margin-top: 22px;
     color: var(--muted);
@@ -593,6 +629,18 @@
 
       <div class="링크-row">
         <strong>현황판 연결</strong> · <a href="index.html">새싹 링고 현황판</a>에서 반영된 정성평가 평균을 확인할 수 있어요.
+      </div>
+
+      <!-- 데이터 관리: 내보내기/가져오기 -->
+      <div class="데이터-관리">
+        <h4>💾 데이터 보관 (시크릿 모드 대비)</h4>
+        <p>브라우저 localStorage에 저장된 데이터를 파일로 내려받거나, 저장한 파일을 불러올 수 있어요. 시크릿 모드나 다른 컴퓨터에서도 이어서 작업할 수 있습니다.</p>
+        <div class="데이터-관리-buttons">
+          <button class="btn btn-primary" id="내보내기-버튼" type="button">📥 데이터 파일로 내려받기</button>
+          <button class="btn btn-secondary" id="가져오기-버튼" type="button">📂 저장한 파일 불러오기</button>
+          <input type="file" id="파일-입력" class="파일-입력-hidden" accept=".json">
+        </div>
+        <div class="저장-메시지" id="데이터-관리-메시지"></div>
       </div>
     </section>
 
@@ -949,6 +997,113 @@
     // ===== 로드 =====
     로드();
     console.log('[정성평가-입력] 스크립트 종료, 점수선택엘들 개수:', 점수선택엘들.length, '직접입력엘들 개수:', 직접입력엘들.length);
+
+    // ===== 데이터 내보내기/가져오기 =====
+    const 내보내기버튼 = document.getElementById('내보내기-버튼');
+    const 가져오기버튼 = document.getElementById('가져오기-버튼');
+    const 파일입력 = document.getElementById('파일-입력');
+    const 데이터관리메시지 = document.getElementById('데이터-관리-메시지');
+
+    function 데이터관리메시지표시(텍스트, 유형) {
+      데이터관리메시지.className = '저장-메시지 show' + (유형 === 'error' ? ' error' : '');
+      데이터관리메시지.textContent = 텍스트;
+      setTimeout(function () {
+        데이터관리메시지.className = '저장-메시지';
+        데이터관리메시지.textContent = '';
+      }, 3000);
+    }
+
+    // ===== 데이터 내보내기 (JSON 파일 다운로드) =====
+    내보내기버튼.addEventListener('click', function () {
+      if (응답자목록.length === 0) {
+        데이터관리메시지표시('내보낼 데이터가 없어요. 먼저 응답자를 추가해 주세요.', 'error');
+        return;
+      }
+
+      const 내보내기데이터 = {
+        버전: '1.0',
+        내보내기시각: new Date().toISOString(),
+        응답자수: 응답자목록.length,
+        데이터: 응답자목록
+      };
+
+      const json문자열 = JSON.stringify(내보내기데이터, null, 2);
+      const blob = new Blob([json문자열], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '정성평가-데이터-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      데이터관리메시지표시('✅ 데이터가 JSON 파일로 다운로드됐어요. 이 파일을 보관해 두면 다른 브라우저에서도 불러올 수 있어요.', '');
+    });
+
+    // ===== 데이터 가져오기 (JSON 파일 업로드) =====
+    가져오기버튼.addEventListener('click', function () {
+      파일입력.click();
+    });
+
+    파일입력.addEventListener('change', function (e) {
+      const 파일 = e.target.files[0];
+      if (!파일) return;
+
+      const 파일리더 = new FileReader();
+      파일리더.onload = function (이벤트) {
+        try {
+          const 불러온데이터 = JSON.parse(이벤트.target.result);
+
+          // 데이터 유효성 검사
+          if (!불러온데이터.데이터 || !Array.isArray(불러온데이터.데이터)) {
+            데이터관리메시지표시('❌ 유효하지 않은 파일 형식이에요. 정성평가 데이터 파일이 맞는지 확인해 주세요.', 'error');
+            return;
+          }
+
+          const 불러온응답자 = 불러온데이터.데이터;
+
+          // 중복 별명 처리: 기존 데이터와 합칠지 확인
+          const 중복별명 = 불러온응답자.filter(function (r) {
+            return 응답자목록.some(function (기존) { return 기존.별명 === r.별명; });
+          });
+
+          if (중복별명.length > 0) {
+            if (!confirm('다음 응답자는 이미 등록되어 있어요. 덮어쓸까요?\n\n' + 중복별명.map(function (r) { return '• ' + r.별명; }).join('\n'))) {
+              파일입력.value = '';
+              return;
+            }
+          }
+
+          // 기존 데이터에서 중복 제거 후 합치기
+          const 기존별명세트 = new Set(응답자목록.map(function (r) { return r.별명; }));
+          const 새응답자들만 = 불러온응답자.filter(function (r) {
+            return !기존별명세트.has(r.별명);
+          });
+
+          응답자목록 = 응답자목록.concat(새응답자들만);
+
+          // localStorage 저장
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ 응답자: 응답자목록 }));
+          갱신현황판데이터();
+
+          표갱신();
+          집계갱신();
+
+          const 수입갯수 = 새응답자들만.length;
+          const 처리메시지 = 수입갯수 > 0
+            ? '✅ ' + 수입갯수 + '명의 데이터가 불러와졌어요. (이미 있던 ' + 중복별명.length + '명은 건너뛰었어요)'
+            : '⚠️ 모든 응답자가 이미 등록되어 있어 새로 불러온 데이터가 없어요.';
+
+          데이터관리메시지표시(처리메시지, '');
+        } catch (오류) {
+          데이터관리메시지표시('❌ 파일 읽기 중 오류가 발생했어요:\n' + 오류.message, 'error');
+        }
+      };
+      파일리더.readAsText(파일);
+      파일입력.value = '';
+    });
   })();
 </script>
 </body>
