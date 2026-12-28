@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새싹 링고(SeSAClingo) 현황판</title>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', themeVariables: { primaryColor: '#58cc02', primaryTextColor: '#1c1c1c', primaryBorderColor: '#1c1c1c', lineColor: '#1c1c1c', secondaryColor: '#fff', tertiaryColor: '#fff', fontFamily: 'sans-serif', fontSize: 14, sequenceDiagram: { useMaxWidth: false } } });
+</script>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5b6472;
+    --green: #58cc02;
+    --green-dark: #46b30a;
+    --green-light: #e9f9e2;
+    --yellow: #ffc800;
+    --yellow-light: #fff4d6;
+    --line: #1c1c1c;
+    --paper: #ffffff;
+    --canvas: #f2fbe8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .page {
+    width: min(100%, 1680px);
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 44px) clamp(20px, 4vw, 56px) 56px;
+  }
+
+  .top {
+    position: relative;
+    background: var(--paper);
+    border: 3px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--line);
+    padding: clamp(18px, 3vw, 30px);
+    margin-bottom: clamp(18px, 3vw, 28px);
+  }
+
+  .kicker {
+    margin: 0 0 6px;
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .top p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: clamp(14px, 1.8vw, 17px);
+  }
+
+  .bg-sprout {
+    position: absolute;
+    top: 50%;
+    right: clamp(12px, 4vw, 40px);
+    transform: translateY(-50%);
+    width: clamp(56px, 9vw, 120px);
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  @media (max-width: 600px) {
+    .bg-sprout {
+      top: 14px;
+      right: 12px;
+      transform: none;
+      width: 56px;
+    }
+    .top {
+      padding-right: calc(clamp(14px, 3vw, 28px) + 72px);
+    }
+  }
+
+  /* 일반적인(작은) 화면: 섹션들이 쌓인 기본 배치 */
+  main {
+    display: grid;
+    gap: clamp(18px, 3vw, 28px);
+  }
+
+  section {
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 4px 0 var(--line);
+    padding: clamp(16px, 2.6vw, 26px);
+    min-width: 0;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: clamp(19px, 2.6vw, 24px);
+  }
+
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2.5px solid var(--line);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .taskline {
+    margin: 0;
+    font-size: clamp(17px, 2.4vw, 22px);
+    font-weight: 800;
+    line-height: 1.45;
+    white-space: pre-line;
+  }
+
+  .taskline .role { color: var(--green-dark); }
+
+  .note {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .table-scroll { overflow-x: auto; min-width: 0; }
+
+  table {
+    width: 100%;
+    min-width: 500px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  caption {
+    caption-side: top;
+    padding: 0 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 8px 10px;
+    border: 1.5px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th { background: #4ea81e; font-size: 13px; font-weight: 900; color: #fff; }
+
+  .goals th, .goals td {
+    padding: 12px 14px;
+    line-height: 1.6;
+  }
+  .goals td[data-expand] {
+    word-break: keep-all;
+    line-height: 1.65;
+  }
+  .goals td[data-expand] .measure-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .goals td[data-expand] .measure-list li {
+    margin-bottom: 8px;
+    line-height: 1.65;
+  }
+  .goals td[data-expand] .measure-list li:last-child { margin-bottom: 0; }
+
+  tbody tr:nth-child(even) { background: #f8fcea; }
+
+  tbody th {
+    background: var(--green-light);
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .score { font-weight: 900; white-space: nowrap; }
+
+  .score-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1.5px solid var(--line);
+  }
+  .score-badge.good { background: var(--green-light); color: var(--green-dark); border-color: var(--green-dark); }
+  .score-badge.warn { background: var(--yellow-light); color: #9a7d00; border-color: #c9a800; }
+  .score-badge.bad { background: var(--red-light); color: var(--red); border-color: var(--red); }
+
+  .total {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    background: var(--yellow-light);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .total strong { font-size: 17px; }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: #fbfdf6;
+  }
+
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+
+  .blocked h3 { color: #b35a00; }
+  .need h3 { color: var(--green-dark); }
+
+  .card ul { margin: 0; padding-left: 20px; font-size: 14.5px; }
+  .card li + li { margin-top: 6px; }
+
+  .status {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .done { background: var(--green); }
+  .todo { background: var(--yellow); }
+
+  .threat-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--red-light);
+    color: var(--red);
+    font-weight: 700;
+    font-size: 11px;
+    border: 1.5px solid var(--red);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .goals table { font-size: 14px; }
+    .goals th, .goals td {
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .goals caption { font-size: 12px; }
+    .goals .score { font-size: 14px; padding: 2px 6px; }
+    .goals .note { font-size: 12px; }
+    .goals td[data-expand] { padding: 10px 12px; line-height: 1.6; }
+    .goals td[data-expand] .measure-list li { margin-bottom: 6px; font-size: 13px; }
+  }
+
+  @media (max-width: 480px) {
+    .goals table thead { display: none; }
+    .goals table, .goals table tbody, .goals table tr, .goals table td {
+      display: block;
+      width: 100%;
+    }
+    .goals table tbody tr {
+      margin-bottom: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--paper);
+    }
+    .goals table tbody th[scope="row"] {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      padding: 0;
+      border: none;
+      background: none;
+    }
+    .goals table td {
+      padding: 3px 0;
+      border: none;
+      background: none;
+    }
+    .goals table td::before {
+      content: attr(data-label);
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      width: 60px;
+      margin-right: 6px;
+    }
+    .goals table td[data-label="점수"] {
+      text-align: right;
+      font-weight: 900;
+      color: var(--green-dark);
+      font-size: 14px;
+    }
+    .goals .total { font-size: 13px; padding: 10px; }
+    .goals .total strong { font-size: 15px; }
+    .goals td[data-expand] {
+      display: block;
+      padding: 8px 12px;
+      word-break: keep-all;
+      line-height: 1.6;
+      background: none;
+      border: none;
+    }
+    .goals td[data-expand] .measure-list { margin: 0; padding: 0; }
+    .goals td[data-expand] .measure-list li { margin-bottom: 6px; font-size: 13px; }
+    .goals td.expandable {
+      position: relative;
+      max-height: 60px;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .goals td.expandable .expand-btn {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.92);
+      border-top: 1px solid var(--line);
+      padding: 4px 6px;
+      font-size: 11px;
+      color: var(--green-dark);
+      cursor: pointer;
+      text-align: center;
+      font-weight: 700;
+      border-radius: 0 0 6px 6px;
+      box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+    }
+    .goals td.expandable.expanded { max-height: none; overflow: visible; }
+    .goals td.expandable.expanded .expand-btn { display: none; }
+  }
+
+  .links { margin: 0; padding-left: 20px; font-size: 15px; }
+  .links li + li { margin-top: 6px; }
+
+  a { color: #1257a8; text-underline-offset: 2px; }
+
+  .usecase-flow { margin-top: 8px; }
+
+  .usecase-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .flow-box { stroke: var(--line); stroke-width: 2.5; fill: var(--paper); }
+  .flow-input { fill: var(--green-light); }
+  .flow-function { fill: var(--yellow-light); }
+  .flow-output { fill: var(--green-light); }
+  .flow-label { font-size: 16px; font-weight: 900; fill: var(--ink); text-anchor: middle; }
+  .flow-desc { font-size: 13px; fill: var(--muted); text-anchor: middle; }
+  .flow-desc-sm { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+  .flow-arrow { stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .flow-arrow-head { fill: var(--line); }
+  .flow-arrow-head-green { fill: var(--green-dark); }
+  .flow-arrow-head-red { fill: #c0392b; }
+  .flow-arrow-green { stroke: var(--green-dark); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .flow-block-dash { stroke: #c0392b; stroke-width: 2; stroke-dasharray: 4,3; fill: none; }
+  .flow-title { font-size: 15px; font-weight: 900; fill: var(--green-dark); text-anchor: middle; }
+  .flow-actor { fill: #f0f4ff; stroke: #1257a8; stroke-width: 2; }
+  .flow-subgraph { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+  .flow-sub-label { font-size: 12px; font-weight: 900; fill: var(--yellow); text-anchor: middle; }
+  .flow-sub-label-api { font-size: 12px; font-weight: 900; fill: #2980b9; text-anchor: middle; }
+  .flow-sub-label-pass { font-size: 12px; font-weight: 900; fill: var(--green-dark); text-anchor: middle; }
+  .flow-sub-desc { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+  .flow-rule-label { font-size: 10px; font-weight: 900; fill: var(--muted); text-anchor: middle; }
+  .flow-rule-box { stroke: #e67e22; stroke-width: 1.5; fill: var(--yellow-light); }
+  .flow-rule-text { font-size: 11px; font-weight: 700; fill: #1c1c1c; text-anchor: middle; }
+  .flow-flag { font-size: 10px; font-weight: 700; fill: #c0392b; text-anchor: middle; }
+  .flow-api-label { font-size: 10px; font-weight: 900; fill: var(--muted); text-anchor: middle; }
+  .flow-api-box { stroke: #2980b9; stroke-width: 1.5; fill: var(--green-light); }
+  .flow-api-text { font-size: 11px; font-weight: 700; fill: #1c1c1c; text-anchor: middle; }
+  .flow-api-result { fill: #d6eaf8; stroke: #2980b9; stroke-width: 2.5; }
+  .flow-error { fill: #fde0e0; stroke: #c0392b; stroke-width: 2.5; }
+  .flow-label-error { font-size: 12px; font-weight: 900; fill: #c0392b; text-anchor: middle; }
+  .flow-desc-error { font-size: 11px; fill: #922b21; text-anchor: middle; }
+  .flow-judge { fill: #fff4d6; stroke: #e67e22; stroke-width: 2.5; }
+  .flow-judge-text { font-size: 12px; font-weight: 900; fill: #1c1c1c; text-anchor: middle; }
+  .flow-judge-sub { font-size: 10px; fill: var(--muted); text-anchor: middle; }
+  .flow-block { fill: #fde0e0; stroke: #c0392b; stroke-width: 2.5; }
+  .flow-block-text { font-size: 10px; font-weight: 900; fill: #c0392b; text-anchor: middle; }
+  .flow-pass { fill: var(--green-light); stroke: var(--green-dark); stroke-width: 2.5; }
+  .flow-pass-text { font-size: 11px; font-weight: 900; fill: var(--green-dark); text-anchor: middle; }
+  .flow-output-label { font-size: 10px; font-weight: 900; fill: var(--muted); text-anchor: middle; }
+  .flow-legend { stroke: var(--line); stroke-width: 1; }
+  .flow-legend-text { font-size: 11px; fill: var(--muted); }
+
+  .usecase-table { margin-top: 14px; overflow-x: auto; }
+
+  .usecase-table table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .usecase-table caption {
+    caption-side: top;
+    padding: 0 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .usecase-table th, .usecase-table td {
+    padding: 8px 12px;
+    border: 1.5px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .usecase-table thead th {
+    background: var(--green);
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .usecase-table tbody tr:nth-child(even) { background: #f8fcea; }
+
+  .usecase-table tbody th {
+    background: var(--green-light);
+    font-weight: 900;
+    white-space: nowrap;
+    width: 120px;
+    font-size: 13px;
+  }
+
+  footer {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 720px) {
+    .two { grid-template-columns: 1fr; }
+    table { min-width: 500px; }
+    .slide-3 > section { padding: 12px 10px; }
+    .slide-3 table { font-size: 13px; }
+    .slide-3 th, .slide-3 td { padding: 6px 8px; }
+    .slide-3 h2 { font-size: 17px; }
+  }
+
+  @media (max-width: 480px) {
+    .slide-3 > section { padding: 8px 6px; }
+    .slide-3 table { font-size: 12px; min-width: 380px; }
+    .slide-3 th, .slide-3 td { padding: 4px 6px; }
+    .slide-3 h2 { font-size: 15px; }
+  }
+
+  /* ===== 슬라이드(제시) 모드: 창이 충분히 넓을 때(768px 이상)만 켜진다 ===== */
+
+  .deck-controls {
+    display: none;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 8px 0 0;
+  }
+
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 2.5px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 4px 0 var(--line);
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .nav-btn:hover:not(:disabled) { background: var(--green-light); }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+
+  .slide-counter {
+    min-width: 64px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .slide { display: contents; }
+
+  body.is-presentation { overflow: hidden; }
+
+  body.is-presentation .page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 10px 14px 8px;
+  }
+
+  body.is-presentation .top {
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+    padding: 10px 16px;
+  }
+
+  body.is-presentation .top h1 { font-size: clamp(22px, 2.4vw, 32px); }
+
+  body.is-presentation .top > p:not(.kicker) {
+    margin-top: 2px;
+    font-size: 13px;
+  }
+
+  body.is-presentation .top .bg-sprout { width: 64px; }
+
+  body.is-presentation main {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 0;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: none;
+  }
+
+  body.is-presentation .slide {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    scrollbar-width: thin;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(30px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  body.is-presentation .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  body.is-presentation .slide.slide-prev {
+    transform: translateX(-30px);
+  }
+
+  body.is-presentation .slide > section { margin: 0; }
+
+  body.is-presentation .slide-1 > section { margin-bottom: 12px; }
+  body.is-presentation .slide-1 > section:last-child { margin-bottom: 0; }
+
+  .links-sec {
+    overflow-y: auto;
+    max-height: 100%;
+    scrollbar-width: thin;
+  }
+
+  body.is-presentation footer { display: none; }
+
+  body.is-presentation .deck-controls { display: flex; }
+
+  body.is-presentation .slide.pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-content: start;
+  }
+
+  body.is-presentation .slide.pair > section { min-height: 0; }
+
+  .cm-results {
+    margin-top: 20px;
+    padding: 18px 20px;
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 4px 0 var(--line);
+  }
+  .cm-results h2 { margin: 0 0 6px; font-size: clamp(16px, 2vw, 22px); }
+  .cm-results .cm-subtitle { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+  .cm-results .cm-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .cm-results .cm-kpi {
+    flex: 1 1 100px;
+    background: var(--green-light);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .cm-results .cm-kpi-value {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 900;
+    color: var(--green-dark);
+    line-height: 1.2;
+  }
+  .cm-results .cm-kpi-label { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .cm-results .cm-kpi.fp .cm-kpi-value { color: #b35a00; }
+  .cm-results .cm-kpi.fn-zero .cm-kpi-value { color: var(--green-dark); }
+  .cm-results .cm-kpi.tn .cm-kpi-value { color: var(--green-dark); }
+  .cm-results table.cm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 0 0 12px;
+  }
+  .cm-results table.cm-table th,
+  .cm-results table.cm-table td {
+    padding: 5px 7px;
+    border: 1.5px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cm-results table.cm-table thead th {
+    background: var(--green);
+    font-weight: 900;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .cm-results table.cm-table tbody tr:nth-child(even) { background: #f8fcea; }
+  .cm-results table.cm-table tbody th {
+    background: var(--green-light);
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .cm-results .cm-cms { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+  .cm-results .cm-cms-item {
+    flex: 1 1 150px;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .cm-results .cm-cms-item h3 { margin: 0 0 5px; font-size: 12px; }
+  .cm-results .cm-cms-item table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .cm-results .cm-cms-item table th,
+  .cm-results .cm-cms-item table td {
+    padding: 3px 5px;
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+  .cm-results .cm-cms-item table th { background: var(--green-light); font-weight: 900; }
+  .cm-results .cm-highlight {
+    background: var(--green-light);
+    border: 2px solid var(--green-dark);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin: 0 0 10px;
+    font-size: 13px;
+  }
+  .cm-results .cm-highlight.warn { background: var(--yellow-light); border-color: #c9a800; }
+  .cm-results .cm-simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 0 0 10px;
+  }
+  .cm-results .cm-simple-table th,
+  .cm-results .cm-simple-table td {
+    padding: 4px 6px;
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+  .cm-results .cm-simple-table th { background: var(--green-light); font-weight: 900; }
+  .cm-results .cm-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1.5px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+  }
+  .cm-results .cm-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+  .cm-results .cm-tag {
+    background: var(--green-light);
+    border: 1.5px solid var(--green-dark);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+  .cm-results .cm-tag.warn { background: var(--yellow-light); border-color: #c9a800; color: #9a7d00; }
+
+  footer {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="kicker">현황판 · 새싹 링고</p>
+    <h1>새싹 링고(SeSAClingo) 현황판</h1>
+    <p>대학생 문경수의 하루 리마인드 루틴 · 문서 담당 작성 (2026-12-24)</p>
+    <img class="bg-sprout" src="../sprout.png" alt="" aria-hidden="true">
+  </header>
+
+  <main>
+
+    <!-- 1번 화면: 오늘의 배운 내용 + 과제 -->
+    <section class="slide slide-1">
+
+      <section class="today">
+        <h2>오늘의 배운 내용 (2026-12-28)</h2>
+        <ul class="links">
+          <li><strong>배운 내용</strong> — Git과 GitHub 사용법을 익혔어요. 저장소 만들기, 커밋·푸시·풀 요청하는 기본 워크플로우와 브랜치 전략을 직접 해보며 익혔고, k-skill과 21st 같은 고도화 방법도 배워서 앞으로 프로젝트를 더 단단하게 만들 수 있는 방향을 알게 됐어요. 자세한 내용은 <a href="../기억/2026-12-28.md">기억/2026-12-28.md</a>에 있어요.</li>
+          <li><strong>오늘 한 일</strong> — 현황판을 오늘 내용으로 업데이트하고, GitHub에 올려서 배포했어요. 발표 자료 2페이지도 만들었어요.</li>
+          <li><strong>검증과 남은 일</strong> — 반영한 파일과 문구는 다시 읽어 확인했고, 정성평가 부분은 실제 사람들한테 직접 테스트를 받아보는 게 남아 있어요.</li>
+        </ul>
+      </section>
+
+      <section class="task">
+        <h2><span class="num">1</span>과제</h2>
+        <p class="taskline">새싹 링고 :<br>교육일 종료 후 오늘 작성했던 프롬프트를 받아서 새싹 링고에 넣고 퀴즈 4문제 풀기<br>퀴즈 생성은 Solar Mini 4.5 기반<br><span class="role">담당자 : 문서 담당 서브 에이전트</span></p>
+      </section>
+
+    </section>
+
+    <!-- 2번 화면: 시스템 동작 흐름도 -->
+    <section class="slide slide-2">
+      <section class="system-flow">
+        <h2>시스템 동작 흐름도</h2>
+
+        <img class="usecase-svg" src="../SeSAClingo-Systemflow-new.png" alt="새싹링고 v2 시스템 동작 흐름도">
+
+        <div class="usecase-table">
+          <table>
+            <caption>시스템 동작 흐름도 요약</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">내용</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1) 입력</th>
+                <td>사용자가 <strong>textarea</strong>에 붙여넣은 학습/개발 프롬프트 로그 텍스트 (Solar Works 프롬프트 로그)</td>
+              </tr>
+              <tr>
+                <th scope="row">2) 제약조건</th>
+                <td>
+                  <strong>1차 룰 기반 필터</strong>(API 호출 전 즉시 차단): 20자 미만 차단 · 무의미한 자모음·특수문자·숫자 도배 차단 · 고유 단어 비율 40% 미만 차단 · 욕설·비속어 차단<br>
+                  <strong>2차 AI 가드레일</strong>: temperature=0 · 영어 시스템 프롬프트 + 한국어 출력 강제 · JSON 스키마 강제(is_relevant, quizzes, reject_reason) · 무관 주제(음식·일상·게임·날씨·프롬프트 인젝션 등) 및 혼재 입력 엄격 차단(FP 최소화, TNR·Precision 우선)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">3) 출력</th>
+                <td>듀오링고 스타일 <strong>4지선다 객관식 퀴즈 4문제</strong>(모바일 1단 / PC 2단 반응형, Safari 자동 줌 방지 16px), 보기 클릭 시 🟢 정답 / 🔴 오답 색상 피드백 → 1문장 해설(explanation) 확인 → 다음 문제 이동 → 최종 점수 표시</td>
+              </tr>
+              <tr>
+                <th scope="row">4) 예외 처리</th>
+                <td>
+                  <strong>1차 필터 차단 (BLOCK - Rule)</strong>: 1차 필터 4개 규칙 중 하나라도 위반 시 API 호출 없이 즉시 거절 안내 메시지 출력<br>
+                  <strong>AI 판정 거절 (BLOCK - AI)</strong>: is_relevant == false 판정 시 reject_reason 안내 메시지 출력, 퀴즈 생성 안 함<br>
+                  <strong>API / 모델 연결 불가</strong>: 서버 unreachable 또는 모델 응답 없을 때 퀴즈 생성 불가 안내 메시지 출력 후 처리 종료 (연결 불가 발생 시 판정 결과·오류 로그 기록)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- 3번 화면: 지금과 목표 -->
+    <section class="slide slide-3">
+      <section class="goals">
+        <h2><span class="num">2</span>지금과 목표</h2>
+        <div class="table-scroll">
+          <table>
+            <caption>지표별 지금 값과 목표, 그리고 평가 점수입니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">지표</th>
+                <th scope="col">지금 값</th>
+                <th scope="col">목표 값</th>
+                <th scope="col">재는 방법</th>
+                <th scope="col">점수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">목적</th>
+                <td>하루 배운 내용 리마인드·정리·기억이 topic.html 1~7번과 3·4번 입력/출력에 적혀 있음</td>
+                <td>평가 4/5 이상</td>
+                <td>평가 담당이 채점</td>
+                <td class="score">4/5</td>
+              </tr>
+              <tr>
+                <th scope="row">범위</th>
+                <td>평일 교육일 · 핵심 3개 이내로 정해져 있고, sample/input-1·2와 sample/output-1·2로 예시를 확인함</td>
+                <td>평가 3/5 이상</td>
+                <td>평가 담당이 채점</td>
+                <td class="score">3/5</td>
+              </tr>
+              <tr>
+                <th scope="row">실행</th>
+                <td data-expand="true">웹 기록 페이지(prototype-web-v1.html) 제작, Solar Mini 4.5로 /api/recommendations 연결, 답변 판단·문단형 추천·이메일 리마인더, 데스크톱 16:9·질문:추천 4:1 레이아웃 적용, sample/input-1·2.txt와 sample/output-1·2.txt, work/tasks.md의 입력/출력, topic.html 3·4번 입력/출력 구체화<br>→ 3문장 입력 전용 새싹링고 v1의 사용성 하락(구독 사용자 입력 과다)으로 새싹링고 v2로 프로젝트 방향 전환</td>
+                <td>평가 3/5 이상</td>
+                <td>평가 담당이 채점</td>
+                <td class="score">4/5</td>
+              </tr>
+              <tr>
+                <th scope="row">측정</th>
+                <td data-expand="true">
+                  <ul class="measure-list">
+                    <li><a href="../prototype-v2/eval_cm_result.html">1차 (20건)</a> — 2026-12-24 오전, Solar Mini 4.5. <span class="score-badge good">P 0.5600</span> <span class="score-badge good">TNR 0.2000</span> <span class="score-badge bad">FP 8</span></li>
+                    <li><a href="../prototype-v2/eval_cm_result_2nd.html">2차 (20건)</a> — 2026-12-24 오후, Solar Mini 4.5. <span class="score-badge good">P 0.9000</span> <span class="score-badge good">TNR 0.9000</span> <span class="threat-badge">FP 1</span> <span class="threat-badge">FN 1 (P09)</span></li>
+                    <li><a href="../prototype-v2/cm-result.html">3차 (60건)</a> — 2026-12-24 13:49, Solar Mini 4.5. <span class="score-badge good">P 0.9677</span> <span class="score-badge good">TNR 0.9667</span> <span class="threat-badge">FP 1 (N04)</span></li>
+                    <li><a href="../prototype-v2/cm-result-pro4.html">4차 (60건)</a> — 2026-12-24 13:49, Solar Pro 4. <span class="score-badge good">P 1.0000</span> <span class="score-badge good">TNR 1.0000</span></li>
+                    <li><a href="../prototype-v2/cm-result-round4.html">5-1차 (Pro4, 100건)</a> — 2026-12-24. <span class="score-badge good">P 0.962</span> <span class="score-badge good">R 1.000</span> <span class="score-badge good">F1 0.980</span> <span class="score-badge bad">FP 2</span> <span class="score-badge good">FN 0</span></li>
+                    <li><a href="../prototype-v2/cm-result-round4.html">5-2차 (Mini4.5, 100건)</a> — 2026-12-24. <span class="score-badge good">P 1.000</span> <span class="score-badge good">R 0.940</span> <span class="score-badge good">F1 0.969</span> <span class="score-badge good">FP 0</span> <span class="threat-badge">FN 3 (P04·P18·P31)</span></li>
+                  </ul>
+                </td>
+                <td>평가 3/5 이상</td>
+                <td>CM 분류표 항목과 정성평가 기준의 표 완성 여부 확인</td>
+                <td class="score">미정</td>
+              </tr>
+              <tr>
+                <th scope="row">정성평가</th>
+                <td data-expand="true">
+                  <ul class="measure-list">
+                    <li><a href="정성평가-입력.html">정성평가 입력</a> 페이지에서 응답자별 점수를 입력해요.</li>
+                    <li>평가 항목: <strong>개념 반영도</strong>·<strong>정답·해설 신뢰도</strong>·<strong>사용 편의성</strong> 3개</li>
+                    <li>각 항목 1~5점 객관식, 입력 즉시 localStorage 초안 저장, 응답자 추가 시 현황판 정성평가 요약 카드에 자동 반영</li>
+                    <li>2026-12-28 평점 버튼 선택 시 저장되지 않던 문제 수정 완료 (선택처리 함수에 버튼 요소 전달)</li>
+                  </ul>
+                </td>
+                <td>정성평가 기준 3개 이상 확정 · 실제 사용자 테스트로 검증</td>
+                <td>항목·기준·정서가 모두 적혀 있는지, 평점 선택·저장·현황판 반영이 정상 동작하는지 확인</td>
+                <td class="score">미정</td>
+              </tr>
+              <tr>
+                <th scope="row">유지 기간</th>
+                <td>기준 없음 (유지 기간 목표는 아직)</td>
+                <td>2026-12-31까지</td>
+                <td>기간 내 연속 수행 일수로 확인</td>
+                <td class="score">미정</td>
+              </tr>
+              <tr>
+                <th scope="row">반응형</th>
+                <td>23개 창 크기와 추천 상태 3종 확인(데스크톱 16:9·4:1, 모바일 세로)</td>
+                <td>화면 깨짐 없이 표시</td>
+                <td>넓은 화면과 좁은 화면에서 확인</td>
+                <td class="score">미정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="total">전체 점수: <strong>15/20</strong> (평균 3.75/5) — worklog.md의 2026-12-23 평가 결과입니다(목적 4, 범위 3, 실행 4, 측정 4). 최신 문단 표시·이메일 변경과 sample/topic 반영은 확인했고, 평가는 지난 기준을 유지했으며 '반응형'·'측정'·'정성평가'·'유지 기간'도 채점 전입니다.</p>
+      </section>
+    </section>
+
+    <!-- 4번 화면: 로드맵 -->
+    <section class="slide slide-4">
+      <section class="roadmap">
+        <h2><span class="num">3</span>로드맵</h2>
+        <div class="table-scroll">
+          <table>
+            <caption>Day 1부터 Day 6까지입니다. Day 1·2·3·4는 완료, Day 5·6은 예정입니다. Day 3에는 강사님 상담 후 프로젝트 피벗이 포함됩니다.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">목표</th>
+                <th scope="col">확인할 것</th>
+                <th scope="col">상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Day 1</th>
+                <td>솔라 웍스 사용법 익히기</td>
+                <td>솔라 웍스 대화·도구·에이전트 기능 파악, API 코드 확인</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 2</th>
+                <td>주제와 에이전트 팀 확정</td>
+                <td>계획표의 5명 담당과 각자 맡을 일·규칙 확인, 주제 '새싹 링고' 확인, 계획·개발·문서·평가·리뷰 서브 에이전트 정하기</td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 3</th>
+                <td>검수 단위로 나눠 맡기기 · 프로젝트 피벗</td>
+                <td>
+                  리뷰 지적 3건의 처리 방향 확인, 평가 담당 채점 여부 확인, 강사님 상담 후 프로젝트 피벗 추가<br>
+                  <span class="note">→ 새싹링고 v1 리마인더 위주·구독 사용자 입력이 많아 사용성 떨어짐 → 새싹링고 v2 로 프로젝트 전환</span>
+                </td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 4</th>
+                <td>중간 발표 및 자체 모델 평가</td>
+                <td>1차~5차 CM 분류표 테스트 결과 참고, 기존 오류를 줄여가며 입력 데이터를 늘려 평가하는 방향으로 진행<br><a href="../prototype-v2/eval_cm_result.html">1차 결과</a> · <a href="../prototype-v2/eval_cm_result_2nd.html">2차 결과</a> · <a href="../prototype-v2/cm-result.html">3차 결과</a> · <a href="../prototype-v2/cm-result-pro4.html">4차 결과</a> · <a href="../prototype-v2/cm-result-round4.html">5차 결과</a></td>
+                <td><span class="status done">완료</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 5</th>
+                <td>GitHub에 올리고 발표 준비</td>
+                <td>저장소 반영과 발표 자료 준비 여부 확인</td>
+                <td><span class="status todo">진행</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Day 6</th>
+                <td>발표</td>
+                <td>발표와 질의응답 진행 여부 확인</td>
+                <td><span class="status todo">진행</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- 5번 화면: 막힌 것 + 결과물 링크 (좌우 배치) -->
+    <section class="slide slide-5 pair">
+
+      <section class="issues">
+        <h2><span class="num">4</span>막힌 것과 도움이 필요한 것</h2>
+        <div class="two">
+          <div class="card blocked">
+            <h3>막힌 것</h3>
+            <ul>
+              <li>CM 분류표 테스트 완료 — 개념 이해 및 20건 테스트 실행 <span class="score-badge">완료</span></li>
+              <li>가드레일 1차 필터 보강 필요 — <span class="score-badge good">완료</span> (백엔드 룰 기반 필터·키워드 차단·비속어 정규식 추가로 FP 8건 → 개선)</li>
+              <li>현황판 UI 변경 반영이 솔라 웍스로 잘 안 되고 있어서 방법을 찾는 중</li>
+            </ul>
+          </div>
+          <div class="card need">
+            <h3>도움이 필요한 것</h3>
+            <ul>
+              <li>새싹링고 프로젝트에 적용시킬 추가 평가지표 — Precision·TNR 개선을 위한 필터 설계 방향</li>
+              <li>정성평가 항목은 어떤 것으로 수정하는 게 좋을지</li>
+              <li>프로젝트를 잘 정리하고 문서화하는 방법</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">이번 반영: 과제·지금과 목표(측정 CM 분류표, 유지 기간 2026-12-31)·로드맵(Day 3 강사님 상담 후 프로젝트 피벗)·막힌 것과 도움이 필요한 것을 새로 적었어요.</p>
+      </section>
+
+      <section class="links-sec">
+        <h2><span class="num">5</span>결과물 링크</h2>
+        <ul class="links">
+          <li class="link-group"><strong>핵심 산출물</strong>
+            <ul>
+              <li><a href="../topic.html">topic.html</a> — 주제 페이지(새싹 링고, 16:9·듀오링고 스타일·반응형, 3·4번 입력/출력)</li>
+              <li><a href="../prototype-web-v1.html">prototype-web-v1.html</a> — 웹 기록 페이지(질문 3개 → 저장 → 답변 판단 → 칭찬/경고 + 추천 4문단, 이메일 리마인더)</li>
+              <li><a href="../server.js">server.js</a> — API 서버(/api/recommendations, 8797, Solar Mini 4.5, 4문단 추천, max_tokens 1200, 429 시 중단)</li>
+            </ul>
+          </li>
+          <li class="link-group"><strong>데이터 예시</strong>
+            <ul>
+              <li><a href="../sample/input-1.txt">sample/input-1.txt</a> · <a href="../sample/input-2.txt">sample/input-2.txt</a> — 리마인더 예시 입력(2026-12-23·24)</li>
+              <li><a href="../sample/output-1.txt">sample/output-1.txt</a> · <a href="../sample/output-2.txt">sample/output-2.txt</a> — 리마인더 예시 출력</li>
+            </ul>
+          </li>
+          <li class="link-group"><strong>작업 기록</strong>
+            <ul>
+              <li><a href="../work/tasks.md">work/tasks.md</a> — 작업별 입력/출력 설명과 통과 기준</li>
+              <li><a href="../worklog.md">worklog.md</a> — 작업 기록·평가 점수(목적 4, 범위 3, 실행 4, 측정 4, 합 15/20)와 문단 표시·번호 부여 변경</li>
+            </ul>
+          </li>
+          <li class="link-group"><strong>에이전트 계획</strong>
+            <ul>
+              <li><a href="../agents-plan.md">agents-plan.md</a> — 에이전트 계획표(계획·개발·리뷰·평가·문서 담당)</li>
+              <li><a href="../draft.md">draft.md</a> — 요구사항 초안(제외 범위는 아직)</li>
+              <li><a href="../agents/document.md">agents/document.md</a> — 문서 담당 규칙</li>
+              <li><a href="../agents-memo.txt">agents-memo.txt</a> — 사용자 메모(문경수, 대학생, 18시 리마인드, 현재 20분)</li>
+            </ul>
+          </li>
+          <li class="link-group"><strong>학습 기록</strong>
+            <ul>
+              <li><a href="../기억/2026-12-23.md">기억/2026-12-23.md</a> — 오늘 배운 내용(sample·txt 문서화·skills)</li>
+              <li><a href="../기억/2026-12-24.md">기억/2026-12-24.md</a> — 오늘 배운 내용(메일 분류·현황판 업데이트·CM 분류표 테스트)</li>
+            </ul>
+          </li>
+          <li class="link-group"><strong>CM 분류표 테스트 결과</strong>
+            <ul>
+              <li><a href="../prototype-v2/eval_cm_result.html">1차 (20건)</a> — Solar Mini 4.5. <span class="score-badge good">P 0.5600</span> <span class="score-badge good">TNR 0.2000</span> <span class="score-badge bad">FP 8</span> <span class="score-badge good">FN 0</span></li>
+              <li><a href="../prototype-v2/eval_cm_result_2nd.html">2차 (20건)</a> — Solar Mini 4.5. <span class="score-badge good">P 0.9000</span> <span class="score-badge good">TNR 0.9000</span> <span class="threat-badge">FP 1</span> <span class="threat-badge">FN 1 (P09)</span></li>
+              <li><a href="../prototype-v2/cm-result.html">3차 (60건)</a> — Solar Mini 4.5. <span class="score-badge good">P 0.9677</span> <span class="score-badge good">TNR 0.9667</span> <span class="threat-badge">FP 1 (N04)</span> <span class="score-badge good">FN 0</span></li>
+              <li><a href="../prototype-v2/cm-result-pro4.html">4차 (60건)</a> — Solar Pro 4. <span class="score-badge good">P 1.0000</span> <span class="score-badge good">TNR 1.0000</span> <span class="score-badge good">F1 1.0000</span> <span class="score-badge good">FP 0</span> <span class="score-badge good">FN 0</span></li>
+              <li><a href="../prototype-v2/cm-result-round4.html">5차 (100건)</a> — Solar Pro 4 + Solar Mini 4.5.<br>
+                <span class="score-badge good">Pro4: P 0.962 · R 1.000 · F1 0.980 · FP 2 · FN 0</span><br>
+                <span class="score-badge good">Mini4.5: P 1.000 · R 0.940 · F1 0.969 · FP 0 · FN 3 (P04·P18·P31)</span></li>
+              <li><a href="../cm-result.html">cm-result.html</a> — 현황판 가드레일 성능 평가 섹션 (현재 3차 Solar Mini 4.5 결과 표시 중)</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+</main>
+
+  <div class="deck-controls" aria-label="화면 이동">
+    <button class="nav-btn" id="prev-slide" type="button" aria-label="이전 화면">←</button>
+    <span class="slide-counter" id="slide-counter" aria-live="polite">1 / 5</span>
+    <button class="nav-btn" id="next-slide" type="button" aria-label="다음 화면">→</button>
+  </div>
+
+  <footer>근거: agents-memo.txt, draft.md, topic.html, worklog.md, 기억/2026-12-23.md · 파일에 없는 내용은 '아직'으로 두었습니다.</footer>
+
+</div>
+
+<script>
+  (function () {
+    const main = document.querySelector('main');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prev-slide');
+    const nextBtn = document.getElementById('next-slide');
+    const counter = document.getElementById('slide-counter');
+    let index = 0;
+
+    function isWideEnough() {
+      return window.innerWidth >= 768;
+    }
+
+    function getVisibleSlides() {
+      return Array.from(document.querySelectorAll('main .slide'));
+    }
+
+    function render() {
+      const slides = getVisibleSlides();
+      if (index >= slides.length) {
+        index = slides.length - 1;
+      }
+      slides.forEach(function (s, i) {
+        s.classList.toggle('active', i === index);
+        s.classList.toggle('slide-prev', i < index);
+      });
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === slides.length - 1;
+      counter.textContent = (index + 1) + ' / ' + slides.length;
+
+      const presenting = isWideEnough();
+      document.body.classList.toggle('is-presentation', presenting);
+    }
+
+    function go(next) {
+      const slides = getVisibleSlides();
+      index = Math.max(0, Math.min(slides.length - 1, next));
+      render();
+    }
+
+    prevBtn.addEventListener('click', function () { go(index - 1); });
+    nextBtn.addEventListener('click', function () { go(index + 1); });
+
+    window.addEventListener('resize', function () {
+      render();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!isWideEnough()) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(index - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        go(index + 1);
+      }
+    });
+
+    render();
+
+    // ===== 긴 텍스트 더보기 토글 =====
+    function initExpandable() {
+      const cells = document.querySelectorAll('.goals td.expandable');
+      cells.forEach(function (cell) {
+        const btn = document.createElement('span');
+        btn.className = 'expand-btn';
+        btn.textContent = '더보기...';
+        cell.appendChild(btn);
+
+        btn.addEventListener('click', function () {
+          const isExpanded = cell.classList.contains('expanded');
+          if (isExpanded) {
+            cell.classList.remove('expanded');
+            btn.textContent = '더보기...';
+          } else {
+            cell.classList.add('expanded');
+            btn.textContent = '접기 ▲';
+          }
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initExpandable);
+    } else {
+      initExpandable();
+    }
+
+    // ===== 정성평가 데이터 =====
+    const STORAGE_KEY = '정성평가데이터-현황판';
+    let 정성평가데이터;
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const 저장 = JSON.parse(raw);
+        정성평가데이터 = {
+          응답자수: 저장.응답자수 ?? 0,
+          항목: 저장.항목 ?? []
+        };
+        if (정성평가데이터.항목.length === 0) {
+          정성평가데이터.항목 = [
+            { id: '개념반영도', 이름: '개념 반영도', 설명: '붙여넣은 프롬프트 로그의 핵심 내용이 퀴즈에 잘 반영되었는가?', 점수: 0.0, 집계상태: '대기중' },
+            { id: '정답해설신뢰도', 이름: '정답·해설 신뢰도', 설명: '정답과 1문장 해설에 틀린 내용(환각)이나 어색한 표현이 없는가?', 점수: 0.0, 집계상태: '대기중' },
+            { id: '사용편의성', 이름: '사용 편의성', 설명: '프롬프트 복붙부터 객관식 퀴즈 풀이까지 과정이 간편하고 직관적인가?', 점수: 0.0, 집계상태: '대기중' }
+          ];
+        }
+      } else {
+        정성평가데이터 = {
+          응답자수: 0,
+          항목: [
+            { id: '개념반영도', 이름: '개념 반영도', 설명: '붙여넣은 프롬프트 로그의 핵심 내용이 퀴즈에 잘 반영되었는가?', 점수: 0.0, 집계상태: '대기중' },
+            { id: '정답해설신뢰도', 이름: '정답·해설 신뢰도', 설명: '정답과 1문장 해설에 틀린 내용(환각)이나 어색한 표현이 없는가?', 점수: 0.0, 집계상태: '대기중' },
+            { id: '사용편의성', 이름: '사용 편의성', 설명: '프롬프트 복붙부터 객관식 퀴즈 풀이까지 과정이 간편하고 직관적인가?', 점수: 0.0, 집계상태: '대기중' }
+          ]
+        };
+      }
+    } catch (e) {
+      정성평가데이터 = {
+        응답자수: 0,
+        항목: [
+          { id: '개념반영도', 이름: '개념 반영도', 설명: '붙여넣은 프롬프트 로그의 핵심 내용이 퀴즈에 잘 반영되었는가?', 점수: 0.0, 집계상태: '대기중' },
+          { id: '정답해설신뢰도', 이름: '정답·해설 신뢰도', 설명: '정답과 1문장 해설에 틀린 내용(환각)이나 어색한 표현이 없는가?', 점수: 0.0, 집계상태: '대기중' },
+          { id: '사용편의성', 이름: '사용 편의성', 설명: '프롬프트 복붙부터 객관식 퀴즈 풀이까지 과정이 간편하고 직관적인가?', 점수: 0.0, 집계상태: '대기중' }
+        ]
+      };
+    }
+
+</script>
+</body>
+</html>

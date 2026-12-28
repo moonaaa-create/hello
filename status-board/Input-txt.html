@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새싹 교육 리마인드 · 예시 입력</title>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5b6472;
+    --green: #58cc02;
+    --green-dark: #46b30a;
+    --green-light: #e9f9e2;
+    --yellow: #ffc800;
+    --line: #1c1c1c;
+    --paper: #ffffff;
+    --canvas: #f2fbe8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .stage {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 3px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--line);
+    overflow: hidden;
+  }
+
+  .topbar {
+    padding: 18px 22px;
+    border-bottom: 3px solid var(--line);
+  }
+
+  .eyebrow {
+    margin: 0 0 6px;
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .badge {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 6px 12px;
+    background: var(--yellow);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .body {
+    padding: 20px 22px 24px;
+  }
+
+  .hint {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .field-label .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid var(--line);
+    font-size: 12px;
+  }
+
+  .field-help {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 190px;
+    padding: 14px 16px;
+    background: #fbfdf6;
+    border: 2.5px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 4px 0 var(--line);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    resize: vertical;
+  }
+
+  textarea:focus {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0 0;
+  }
+
+  .meta-item {
+    background: var(--green-light);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .meta-item span {
+    display: block;
+    color: #3c7a0a;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .meta-item strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+  }
+
+  h2 {
+    margin: 24px 0 10px;
+    font-size: 17px;
+  }
+
+  .rules {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .rules li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  .rules li::before {
+    content: "✓";
+    flex: none;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid var(--line);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .note {
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    background: var(--yellow);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  footer {
+    margin: 18px 2px 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    .meta { grid-template-columns: 1fr; }
+    .topbar, .body { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card">
+    <header class="topbar">
+      <p class="eyebrow">예시 입력 · 3번 항목</p>
+      <h1>하루 핵심 3개, 이렇게 적어요</h1>
+      <p class="badge">형식 미정 · 예시용</p>
+    </header>
+    <div class="body">
+      <p class="hint">평일 교육일에 새싹 금천캠퍼스에서 배운 내용을 간단한 문장 형태로 적는 예시예요. 핵심 3개까지만 적으면 돼요.</p>
+
+      <p class="field-label"><span class="num">3</span>입력 예시</p>
+      <label class="field-help" for="input-sample">내용을 지우고 직접 써볼 수 있어요.</label>
+      <textarea id="input-sample" spellcheck="false">2026-12-23 (평일 교육일) · 새싹 금천캠퍼스
+1. 파이썬 함수의 기본값과 키워드 인자를 배웠다. 값을 안 주면 정해진 값이 쓰인다.
+2. 리스트 컴프리헨션으로 반복문을 한 줄로 줄일 수 있다는 걸 알게 됐다.
+3. 내일 면접에서 변수 이름을 잘 지어야 한다는 질문을 받았다.</textarea>
+
+      <div class="meta">
+        <div class="meta-item"><span>핵심 항목</span><strong>3개 / 3개 이내</strong></div>
+        <div class="meta-item"><span>기록 형태</span><strong>짧은 문장 3줄</strong></div>
+        <div class="meta-item"><span>입력 형식</span><strong>미정</strong></div>
+      </div>
+
+      <h2>입력 규칙</h2>
+      <ul class="rules">
+        <li>평일 교육일에만 적어요.</li>
+        <li>핵심 3개 이내로 줄여서 적어요.</li>
+        <li>단어 하나가 아니라 짧은 문장으로 적어요.</li>
+        <li>형식이 정해지면 이 예시도 맞춰 고쳐요.</li>
+      </ul>
+
+      <p class="note">지금은 형식이 아직 미정이라서, 이 파일은 '간단한 문장 형태' 예시예요.</p>
+    </div>
+  </div>
+  <footer>근거: topic.html 3번 입력 · 형식 미정</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>새싹링고(SeSAClingo)</title>
+  <style>
+    :root {
+      --ink: #1c1c1c;
+      --muted: #5b6472;
+      --green: #58cc02;
+      --green-dark: #46b30a;
+      --green-light: #e9f9e2;
+      --yellow: #ffc800;
+      --yellow-light: #fff4cc;
+      --line: #1c1c1c;
+      --paper: #ffffff;
+      --canvas: #f2fbe8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .stage {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 5px 0 var(--line);
+    }
+
+    .topbar {
+      padding: 18px 20px;
+      border-bottom: 3px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    
+
+    .badge {
+      display: inline-block;
+      margin: 10px 0 0;
+      padding: 7px 12px;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .workspace {
+      display: grid;
+      gap: 0;
+    }
+
+    .panel {
+      padding: 18px 20px;
+    }
+
+    .panel-questions {
+      border-bottom: 3px solid var(--line);
+    }
+
+    .question-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .question-card {
+      background: #fbfdf6;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .q-label {
+      margin: 0;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .q-head h3 {
+      margin: 2px 0 0;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .field {
+      display: block;
+      margin-top: 8px;
+    }
+
+    .field textarea {
+      display: block;
+      width: 100%;
+      min-height: 72px;
+      padding: 10px 12px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .field-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .field-box textarea {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+    }
+
+    .char-count {
+      flex: 0 0 auto;
+      padding-top: 10px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .char-count.near-limit {
+      color: #b33a00;
+    }
+
+    .field textarea:focus {
+      outline: 3px solid var(--green);
+      outline-offset: 1px;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--green);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--line);
+      color: var(--ink);
+      font: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--line);
+    }
+
+    .button:disabled {
+      opacity: 0.7;
+      cursor: default;
+      transform: none;
+      box-shadow: 0 4px 0 var(--line);
+    }
+
+    .status {
+      margin: 10px 0 0;
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 1.3em;
+    }
+
+    .saved-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .saved-item {
+      padding: 12px 14px;
+      background: var(--green-light);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .saved-item strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .saved-item p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .modal-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .modal-close {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:active { transform: translateY(1px); }
+
+    .note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .result-box {
+      margin-top: 12px;
+      padding: 16px;
+      background: var(--yellow-light);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .result-box p {
+      margin: 0 0 12px;
+      font-size: 14px;
+    }
+
+    .recommendations {
+      display: grid;
+      gap: 10px;
+    }
+
+    .recommendation {
+      background: var(--paper);
+      border: 2px dashed var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .todo {
+      display: inline-block;
+      padding: 1px 8px;
+      background: var(--yellow);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      vertical-align: middle;
+    }
+
+    .footer {
+      padding: 14px 20px 20px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* 컴퓨터 화면: 가로로 충분히 넓은 16:9 화면에서만 고정 비율 화면을 쓰고,
+       세로로 긴 창에서는 내용을 세로로 이어 페이지를 스크롤한다. */
+    @media (min-width: 900px) and (min-aspect-ratio: 4 / 3) {
+      .stage {
+        padding: 0;
+      }
+
+      .app {
+        width: min(100vw, 177.78vh);
+        aspect-ratio: 16 / 9;
+        max-width: 100vw;
+        max-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .topbar {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 28px;
+      }
+
+      .topbar-left h1 {
+        font-size: 36px;
+      }
+
+      .topbar-right {
+        text-align: right;
+      }
+
+      .topbar-right .badge {
+        margin: 0;
+      }
+
+      .workspace {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .panel {
+        min-height: 0;
+        overflow-y: auto;
+        padding: 16px 24px;
+      }
+
+      .panel-questions {
+        border-right: 3px solid var(--line);
+        border-bottom: 0;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .panel-questions h2 {
+        flex: 0 0 auto;
+      }
+
+      #record-form {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .question-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .question-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 10px 14px;
+      }
+
+      .q-head {
+        flex: 0 0 auto;
+      }
+
+      .q-head h3 {
+        font-size: 15px;
+      }
+
+      .field {
+        flex: 1 1 auto;
+        min-height: 0;
+        margin-top: 6px;
+      }
+
+      .field textarea {
+        flex: 1 1 auto;
+        min-height: 0;
+        resize: none;
+        font-size: 16px;
+      }
+
+      .button {
+        flex: 0 0 auto;
+        margin-top: 10px;
+      }
+
+      .status {
+        flex: 0 0 auto;
+        margin: 8px 0 0;
+      }
+
+      .toggle {
+        flex: 0 0 auto;
+        margin-top: 8px;
+      }
+
+      .panel-result {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel-result h2 {
+        flex: 0 0 auto;
+      }
+
+      .result-box {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        margin-top: 12px;
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      .result-box p {
+        flex: 0 0 auto;
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+
+      .recommendations {
+        flex: 1 1 auto;
+        min-height: 0;
+        align-content: start;
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+
+      .panel-result .reminder {
+        flex: 0 0 auto;
+        margin-top: 12px;
+      }
+
+      .recommendation {
+        font-size: 16px;
+        padding: 16px;
+      }
+
+      .footer {
+        flex: 0 0 auto;
+      }
+    }
+
+    /* 세로로 긴 화면: 16:9 카드를 띄우는 대신 세로 흐름으로 두고 페이지가 스크롤되게 한다. */
+    @media (min-width: 900px) and (max-aspect-ratio: 4 / 3) {
+      .app {
+        max-width: min(100%, 1100px);
+      }
+
+      .stage {
+        align-items: start;
+      }
+
+      .topbar-right {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+    }
+  /* 글자 크기 확대 + 칭찬/추천/새싹 스타일 (파일 끝에서 우선 적용) */
+    body { font-size: 18px; }
+    .eyebrow { font-size: 22px; }
+    h1 { font-size: 40px; }
+    .badge { font-size: 16px; }
+    h2 { font-size: 26px; }
+    .q-label { font-size: 15px; }
+    .q-head h3 { font-size: 20px; }
+    .field textarea { font-size: 20px; }
+    .button { font-size: 22px; padding: 18px 20px; }
+    .status { font-size: 18px; }
+    .note { font-size: 17px; }
+    .result-box p { font-size: 19px; }
+    .recommendation { font-size: 22px; padding: 22px; }
+    .paragraph-label { font-size: 17px; }
+    .paragraph-text { font-size: 20px; }
+    .warning { font-size: 22px; padding: 18px; }
+    .todos li { font-size: 22px; }
+    
+    .todo { font-size: 15px; }
+    .footer { font-size: 15px; }
+    .reminder { font-size: 21px; padding: 18px; }
+
+    .topbar-right { display: flex; align-items: center; gap: 14px; text-align: right; }
+    .topbar-right .badge { margin: 0; }
+    .topbar-logo {
+      flex: 0 0 auto;
+      height: 140px;
+      width: auto;
+    }
+    .praise {
+      background: var(--green-light);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .praise .praise-label {
+      display: inline-block;
+      margin-right: 10px;
+      padding: 3px 12px;
+      background: var(--green);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .warning {
+      background: #ffe7d6;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .warning .warning-label {
+      display: inline-block;
+      margin-right: 10px;
+      padding: 3px 12px;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .todos {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .todos li {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .todos .todo-label {
+      display: block;
+      margin: 0 0 10px;
+      color: var(--green-dark);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .recommendation-big { padding: 20px; }
+    .recommendation-paragraph + .recommendation-paragraph {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed rgba(28, 28, 28, 0.3);
+    }
+    .paragraph-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--green-dark);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .paragraph-text {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .reminder {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 16px;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--line);
+      color: var(--ink);
+      font: inherit;
+      font-size: 19px;
+      font-weight: 900;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .reminder:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(28, 28, 28, 0.45);
+    }
+    .modal[hidden] { display: none; }
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 8px 0 var(--line);
+      padding: 20px;
+    }
+    .modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .modal-box .modal-note {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .modal-box label {
+      display: block;
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    
+    .preview {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      background: var(--yellow-light);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow: auto;
+    }
+    .modal-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .modal-actions button {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--line);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-send { background: var(--green); }
+    .modal-cancel { background: #ffffff; }
+    .modal-cancel:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+    .modal-error {
+      margin: 10px 0 0;
+      color: #b33a00;
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 1.3em;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(28, 28, 28, 0.45);
+    }
+    .modal[hidden] { display: none; }
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: var(--paper);
+      border: 3px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 8px 0 var(--line);
+      padding: 20px;
+    }
+    .modal-box h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .modal-box .modal-note {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .modal-box label {
+      display: block;
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    
+    .preview {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      background: var(--yellow-light);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      max-height: 220px;
+      overflow: auto;
+    }
+    .modal-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .modal-actions button {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 0 var(--line);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-send { background: var(--green); }
+    .modal-cancel { background: #ffffff; }
+    .modal-cancel:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+    .modal-error {
+      margin: 10px 0 0;
+      color: #b33a00;
+      font-size: 14px;
+      font-weight: 800;
+      min-height: 1.3em;
+    }
+    
+    .recommendation {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      box-shadow: 0 4px 0 var(--line);
+    }
+    .recommendation .rec-label {
+      display: inline-block;
+      margin-right: 10px;
+      padding: 3px 12px;
+      background: var(--yellow);
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .result-empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+    }
+    .result-empty p { margin: 14px 0 0; font-size: 18px; font-weight: 700; }
+
+    .toggle {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .toggle:hover { background: var(--green-light); }
+    .toggle:active { transform: translateY(2px); }
+
+    /* 좁은 창: 16:9 고정 화면이 아니라 세로로 길어지게 두고, 내용이 화면을 넘으면
+       페이지가 스크롤되도록 고정 높이와 숨김 해제를 해제한다. */
+    @media (max-width: 899.98px) {
+      .app {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .stage {
+        align-items: center;
+      }
+
+      .topbar-right {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .question-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .question-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .field textarea {
+        flex: 1 1 auto;
+        min-height: 0;
+        resize: none;
+      }
+    }
+
+  
+
+    /* 모바일(최대 768px): 2단을 세로 1단으로 쌓고, 입력창·버튼·모달이 폭을 넘지 않게 맞춘다. */
+    @media (max-width: 768px) {
+      .stage {
+        padding: 12px;
+        align-items: center;
+      }
+
+      .app {
+        max-width: none;
+        border-radius: 18px;
+      }
+
+      .topbar {
+        padding: 16px 16px 18px;
+      }
+
+      h1 {
+        font-size: clamp(26px, 7vw, 36px);
+      }
+
+      .topbar-logo {
+        height: 96px;
+      }
+
+      .badge {
+        font-size: 13px;
+      }
+
+      .topbar-right {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .panel {
+        min-width: 0;
+        padding: 16px;
+      }
+
+      .panel-questions {
+        border-right: 0;
+        border-bottom: 3px solid var(--line);
+      }
+
+      .question-list {
+        gap: 10px;
+      }
+
+      .question-card {
+        min-width: 0;
+        padding: 12px 14px;
+      }
+
+      .q-head h3 {
+        font-size: 18px;
+      }
+
+      .field textarea {
+        width: 100%;
+        max-width: 100%;
+        min-height: 88px;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+
+      .button,
+      .toggle,
+      .reminder {
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+      }
+
+      .status,
+      .note {
+        font-size: 15px;
+      }
+
+      .result-box {
+        min-width: 0;
+        padding: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      .recommendation,
+      .praise,
+      .warning {
+        padding: 14px;
+        font-size: 17px;
+        overflow-wrap: anywhere;
+      }
+
+      .paragraph-label { font-size: 14px; }
+      .paragraph-text { font-size: 17px; }
+
+      .todos li {
+        font-size: 17px;
+      }
+
+      .footer {
+        padding: 14px 16px 18px;
+        font-size: 13px;
+      }
+
+      .modal {
+        align-items: start;
+        padding: 12px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    /* 세로로 긴 데스크톱 창: 16:9 카드 대신 화면을 꽉 쓰는 2단으로 두어
+       페이지와 패널 안 모두 스크롤 없이 결과까지 한 화면에 보이게 한다. */
+    @media (min-width: 900px) and (max-aspect-ratio: 4 / 3) {
+      .stage {
+        padding: 12px;
+        align-items: stretch;
+      }
+
+      .app {
+        width: 100%;
+        max-width: none;
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .topbar {
+        flex: 0 0 auto;
+        padding: 12px 20px;
+      }
+
+      .topbar-left h1 {
+        font-size: 34px;
+      }
+
+      .workspace {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .panel {
+        min-height: 0;
+        overflow: hidden;
+        padding: 14px 18px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel-questions {
+        border-right: 3px solid var(--line);
+        border-bottom: 0;
+      }
+
+      #record-form {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .question-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .question-card {
+        min-height: 0;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .q-head h3 {
+        font-size: 15px;
+      }
+
+      .field {
+        flex: 1 1 auto;
+        min-height: 0;
+        margin-top: 6px;
+      }
+
+      .field textarea {
+        flex: 1 1 auto;
+        min-height: 0;
+        resize: none;
+        font-size: 15px;
+      }
+
+      .button {
+        flex: 0 0 auto;
+        margin-top: 8px;
+      }
+
+      .status,
+      .toggle {
+        flex: 0 0 auto;
+      }
+
+      .panel-result {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel-result h2 {
+        flex: 0 0 auto;
+      }
+
+      .result-box {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        margin-top: 10px;
+        padding: 14px;
+        overflow: hidden;
+      }
+
+      .recommendations {
+        flex: 1 1 auto;
+        min-height: 0;
+        align-content: start;
+        overflow: hidden;
+      }
+
+      .panel-result .reminder {
+        flex: 0 0 auto;
+        margin-top: 10px;
+      }
+
+      .footer {
+        flex: 0 0 auto;
+      }
+
+      .recommendation {
+        font-size: clamp(13px, 1.9vh, 20px);
+        padding: clamp(10px, 1.6vh, 18px);
+      }
+
+      .paragraph-text {
+        font-size: clamp(14px, 2.1vh, 22px);
+      }
+
+      .praise {
+        font-size: clamp(14px, 2vh, 20px);
+      }
+
+      .result-box p {
+        font-size: clamp(13px, 1.8vh, 18px);
+      }
+    }
+
+    /* 넓은 16:9 화면: 결과 영역 안에서도 스크롤이 생기지 않게 글자·여백을 맞춘다. */
+    @media (min-width: 900px) and (min-aspect-ratio: 4 / 3) {
+      .panel {
+        overflow: hidden;
+      }
+
+      .recommendations {
+        overflow: hidden;
+      }
+
+      .result-box {
+        padding: clamp(12px, 1.8vh, 20px);
+      }
+
+      .q-head h3 {
+        font-size: 16px;
+      }
+
+      .field textarea {
+        font-size: 16px;
+      }
+
+      .button {
+        font-size: 19px;
+        padding: 14px 18px;
+      }
+
+      .recommendation {
+        font-size: clamp(14px, 1.9vh, 20px);
+        padding: clamp(12px, 1.8vh, 20px);
+      }
+
+      .paragraph-text {
+        font-size: clamp(15px, 2.1vh, 22px);
+      }
+
+      .praise {
+        font-size: clamp(14px, 2vh, 20px);
+      }
+
+      .result-box p {
+        font-size: clamp(13px, 1.8vh, 18px);
+      }
+    }
+
+    /* 절반/좁은 데스크톱: 전체화면(900px 이상 16:9)과 모바일(768px 이하) 사이에서
+       새싹 로고가 다음 줄로 밀리지 않게 제목과 한 줄에 둔다. */
+    /* 모바일 전용 채팅형 화면: 데스크톱·전체화면·절반 화면은 기존 2단 화면을 유지한다. */
+    .mobile-view { display: none; }
+
+    @media (max-width: 768px) {
+      .workspace { display: none; }
+
+      .mobile-view {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      .chat-window {
+        flex: 1 1 auto;
+        min-height: 55vh;
+        max-height: 55vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-behavior: smooth;
+        padding: 12px 14px 6px;
+        background: var(--canvas);
+      }
+
+      .chat-progress {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin: 0 0 12px;
+      }
+
+      .chat-step {
+        width: 34px;
+        height: 6px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        background: #d9e6cf;
+      }
+
+      .chat-step.is-active,
+      .chat-step.is-done {
+        background: var(--green);
+      }
+
+      .chat-transcript {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 100%;
+        margin: 0 auto;
+      }
+
+      .chat-row {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .chat-row.user {
+        flex-direction: row-reverse;
+      }
+
+      .chat-avatar {
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--green);
+        font-size: 13px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .chat-row.user .chat-avatar {
+        background: var(--yellow);
+      }
+
+      .chat-bubble {
+        max-width: 84%;
+        padding: 11px 12px;
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        background: #ffffff;
+        font-size: 16px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .chat-row.user .chat-bubble {
+        background: var(--green);
+      }
+
+      .chat-bubble.is-result {
+        background: var(--yellow-light);
+      }
+
+      .chat-bubble.is-warning {
+        background: #ffe7d6;
+      }
+
+      .chat-meta {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+      }
+
+      .chat-row.user .chat-meta {
+        color: #24331a;
+      }
+
+      .chat-bubble p {
+        margin: 0;
+      }
+
+      .composer {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        padding: 10px 12px 12px;
+        border-top: 3px solid var(--line);
+        background: var(--paper);
+      }
+
+      .composer textarea {
+        flex: 1 1 auto;
+        min-height: 44px;
+        max-height: 132px;
+        padding: 11px 12px;
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        background: #ffffff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 16px;
+        line-height: 1.4;
+        resize: none;
+      }
+
+      .composer textarea:focus {
+        outline: 3px solid var(--green-light);
+      }
+
+      .composer textarea:disabled {
+        background: #f3f5ef;
+      }
+
+      .send-button {
+        flex: 0 0 auto;
+        min-height: 44px;
+        padding: 0 16px;
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        background: var(--yellow);
+        color: var(--ink);
+        font: inherit;
+        font-size: 16px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .send-button:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      .send-button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .send-button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .chat-status {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0 14px 10px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <main class="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <p class="eyebrow">새싹링고(SeSAClingo)</p>
+          <h1>문경수 교육생님 오늘도 수고하셨어요</h1>
+        </div>
+        <div class="topbar-right">
+          <img class="topbar-logo" src="sprout.png" alt="">
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="panel panel-questions" aria-labelledby="questions-title">
+          <h2 id="questions-title">질문 3가지</h2>
+          <form id="record-form">
+            <div class="question-list">
+              <div class="question-card">
+                <div class="q-head">
+                  <p class="q-label">질문 1</p>
+                  <h3>오늘 배운 핵심 3가지는 무엇인가요?</h3>
+                </div>
+                <label class="field">
+                  <span class="hint">답변</span>
+                  <span class="field-box">
+                    <textarea name="q1" rows="2" maxlength="100" placeholder="예: 머신러닝 훈련·검증 분리, 토큰 임베딩, 프롬프트 구조"></textarea>
+                    <span class="char-count" data-target="q1">0/100</span>
+                  </span>
+                </label>
+              </div>
+              <div class="question-card">
+                <div class="q-head">
+                  <p class="q-label">질문 2</p>
+                  <h3>막힌 점이나 궁금한 점은 무엇인가요?</h3>
+                </div>
+                <label class="field">
+                  <span class="hint">답변</span>
+                  <span class="field-box">
+                    <textarea name="q2" rows="2" maxlength="100" placeholder="예: 임베딩과 벡터 검색의 차이, temperature가 답변에 미치는 영향"></textarea>
+                    <span class="char-count" data-target="q2">0/100</span>
+                  </span>
+                </label>
+              </div>
+              <div class="question-card">
+                <div class="q-head">
+                  <p class="q-label">질문 3</p>
+                  <h3>다음에 해볼 일은 무엇인가요?</h3>
+                </div>
+                <label class="field">
+                  <span class="hint">답변</span>
+                  <span class="field-box">
+                    <textarea name="q3" rows="2" maxlength="100" placeholder="예: 토큰 수 세기 미니 실습, 공식 문서에서 임베딩 예시 찾기"></textarea>
+                    <span class="char-count" data-target="q3">0/100</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+            <button class="button" type="submit">추천 보기</button>
+            <p id="save-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel panel-result" aria-labelledby="result-title">
+          <h2 id="result-title">추가할 일 추천 <span class="todo">by Solar Mini 4.5</span></h2>
+          <div class="result-box">
+            <div id="result-empty" class="result-empty">
+              <p>답변을 적고 추천을 누르면 여기에 나와요.</p>
+            </div>
+            <div id="recommendations" class="recommendations"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="mobile-view">
+        <section class="chat-window" id="chat-window" aria-label="대화">
+          <div class="chat-progress" id="chat-progress" aria-hidden="true">
+            <span class="chat-step is-active"></span>
+            <span class="chat-step"></span>
+            <span class="chat-step"></span>
+          </div>
+          <div class="chat-transcript" id="chat-transcript"></div>
+        </section>
+
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="chat-input">답변</label>
+          <textarea id="chat-input" rows="1" maxlength="100" placeholder="답변을 입력하고 Enter로 보내세요"></textarea>
+          <button class="send-button" id="chat-send" type="submit">보내기</button>
+        </form>
+        <p class="chat-status" id="chat-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <footer class="footer">근거: draft.md, agents-memo.txt, topic.html · 기록은 저장하지 않고, 추천 생성을 위해 3가지 답변이 로컬 서버로 전달돼요.</footer>
+    </main>
+  </div>
+
+  
+
+  <script>
+    (function () {
+      if (!window.matchMedia('(min-width: 769px)').matches) return;
+
+      (function () {
+        var form = document.getElementById('record-form');
+        var status = document.getElementById('save-status');
+        var recommendationsEl = document.getElementById('recommendations');
+        var resultEmpty = document.getElementById('result-empty');
+        if (!form || !status || !recommendationsEl) return;
+
+        function updateCharCount(name) {
+          var area = form.elements[name];
+          var counter = document.querySelector('.char-count[data-target="' + name + '"]');
+          if (!area || !counter) return;
+          var length = area.value.length;
+          counter.textContent = length + '/100';
+          counter.classList.toggle('near-limit', length >= 90);
+        }
+
+        ['q1', 'q2', 'q3'].forEach(function (name) {
+          var area = form.elements[name];
+          if (!area) return;
+          area.addEventListener('input', function () { updateCharCount(name); });
+          updateCharCount(name);
+        });
+
+        var loading = false;
+        var PARAGRAPH_LABELS = ['1. 막힌 점과 연결', '2. 검색 키워드', '3. 면접·실무 질문', '4. 10분 미니 실습'];
+
+        function normalizeParagraphs(todos) {
+          var list = Array.isArray(todos)
+            ? todos.filter(function (item) { return typeof item === 'string' && item.trim(); })
+            : [];
+          if (list.length === 1) {
+            var parts = list[0].trim().split(/\s*[①-④]\s*/).map(function (part) { return part.trim(); }).filter(Boolean);
+            if (parts.length > 1) list = parts;
+          }
+          return list.map(function (value, index) {
+            return {
+              label: list.length === 1 ? '추천 설명' : (PARAGRAPH_LABELS[index] || '추천 ' + (index + 1)),
+              text: value.replace(/^[①-④]\s*/, '').trim()
+            };
+          });
+        }
+
+        function appendParagraphBlocks(container, paragraphs) {
+          paragraphs.forEach(function (item) {
+            var block = document.createElement('div');
+            block.className = 'recommendation-paragraph';
+            var label = document.createElement('span');
+            label.className = 'paragraph-label';
+            label.textContent = item.label;
+            block.appendChild(label);
+            var text = document.createElement('p');
+            text.className = 'paragraph-text';
+            text.textContent = item.text;
+            block.appendChild(text);
+            container.appendChild(block);
+          });
+        }
+
+        function setEmpty(show) {
+          if (resultEmpty) resultEmpty.hidden = !show;
+        }
+
+        function setLoading(isLoading) {
+          loading = isLoading;
+          var button = form.querySelector('button[type="submit"]');
+          if (button) {
+            button.disabled = isLoading;
+            button.textContent = isLoading ? '추천을 만드는 중…' : '추천 보기';
+          }
+        }
+
+        function showResultMessage(text, isWarning) {
+          recommendationsEl.innerHTML = '';
+          setEmpty(false);
+          var box = document.createElement('div');
+          box.className = isWarning ? 'warning' : 'recommendation';
+          var label = document.createElement('span');
+          label.className = isWarning ? 'warning-label' : 'rec-label';
+          label.textContent = isWarning ? '경고' : '안내';
+          box.appendChild(label);
+          box.appendChild(document.createTextNode('\n' + text));
+          recommendationsEl.appendChild(box);
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          var q1 = form.elements.q1.value.trim();
+          var q2 = form.elements.q2.value.trim();
+          var q3 = form.elements.q3.value.trim();
+
+          if (!q1 && !q2 && !q3) {
+            status.textContent = '한 가지라도 적어 주세요.';
+            return;
+          }
+
+          recommendationsEl.innerHTML = '';
+          setLoading(true);
+          status.textContent = '추천을 만드는 중…';
+
+          fetch('/api/recommendations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ q1: q1, q2: q2, q3: q3 })
+          })
+            .then(function (response) {
+              return response.json().then(function (data) {
+                return { ok: response.ok, data: data };
+              });
+            })
+            .then(function (result) {
+              setLoading(false);
+              if (!result.ok) {
+                showResultMessage((result.data && result.data.error) || '추천을 받지 못했어요. 서버가 켜져 있는지 확인하고 다시 시도해 주세요.');
+                status.textContent = '추천을 받지 못했어요.';
+                return;
+              }
+              var data = result.data || {};
+              var message = '';
+              var todos = [];
+
+              if (typeof data.is_relevant === 'boolean') {
+                message = typeof data.message === 'string' ? data.message.trim() : '';
+                todos = Array.isArray(data.todos)
+                  ? data.todos.filter(function (item) { return typeof item === 'string'; })
+                  : [];
+                var paragraphs = normalizeParagraphs(todos);
+                recommendationsEl.innerHTML = '';
+                if (data.is_relevant) {
+                  if (message) {
+                    var p = document.createElement('div');
+                    p.className = 'praise';
+                    var pl = document.createElement('span');
+                    pl.className = 'praise-label';
+                    pl.textContent = '칭찬';
+                    p.appendChild(pl);
+                    p.appendChild(document.createTextNode(' ' + message));
+                    recommendationsEl.appendChild(p);
+                  }
+                  if (paragraphs.length) {
+                    var todoBox = document.createElement('div');
+                    todoBox.className = 'recommendation recommendation-big';
+                    var tl = document.createElement('span');
+                    tl.className = 'rec-label';
+                    tl.textContent = '추천 할 일';
+                    todoBox.appendChild(tl);
+                    appendParagraphBlocks(todoBox, paragraphs);
+                    recommendationsEl.appendChild(todoBox);
+                  }
+                  setEmpty(false);
+                  status.textContent = (message || paragraphs.length) ? '' : '추천 할 일을 받지 못했어요.';
+                } else {
+                  var warn = document.createElement('div');
+                  warn.className = 'warning';
+                  var wl = document.createElement('span');
+                  wl.className = 'warning-label';
+                  wl.textContent = '경고';
+                  warn.appendChild(wl);
+                  warn.appendChild(document.createTextNode('\n' + (message || '강의 내용으로 다시 적어 주세요.')));
+                  recommendationsEl.appendChild(warn);
+                  setEmpty(false);
+                  status.textContent = '강의 내용으로 다시 적어 주세요.';
+                }
+                return;
+              }
+
+              recommendationsEl.innerHTML = '';
+              setEmpty(false);
+              status.textContent = '';
+            })
+            .catch(function () {
+              setLoading(false);
+              recommendationsEl.innerHTML = '';
+              status.textContent = '서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.';
+            });
+        });
+      })();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var form = document.getElementById('chat-form');
+      var input = document.getElementById('chat-input');
+      var send = document.getElementById('chat-send');
+      var status = document.getElementById('chat-status');
+      var transcript = document.getElementById('chat-transcript');
+      var chatWindow = document.getElementById('chat-window');
+      var steps = Array.prototype.slice.call(document.querySelectorAll('.chat-step'));
+      if (!form || !input || !send || !status || !transcript || !chatWindow) return;
+
+      var QUESTIONS = [
+        { key: 'q1', text: '오늘 배운 핵심 3가지는 무엇인가요?', placeholder: '예: 머신러닝 훈련·검증 분리, 토큰 임베딩, 프롬프트 구조' },
+        { key: 'q2', text: '막힌 점이나 궁금한 점은 무엇인가요?', placeholder: '예: 임베딩과 벡터 검색의 차이, temperature가 답변에 미치는 영향' },
+        { key: 'q3', text: '다음에 해볼 일은 무엇인가요?', placeholder: '예: 토큰 수 세기 미니 실습, 공식 문서에서 임베딩 예시 찾기' }
+      ];
+
+      var index = 0;
+      var answers = ['', '', ''];
+      var loading = false;
+      var finished = false;
+      var pendingRetry = false;
+      var PARAGRAPH_LABELS = ['1. 막힌 점과 연결', '2. 검색 키워드', '3. 면접·실무 질문', '4. 10분 미니 실습'];
+
+      function scrollToBottom() {
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      function updateProgress() {
+        steps.forEach(function (step, idx) {
+          step.classList.toggle('is-active', idx === index && !finished);
+          step.classList.toggle('is-done', idx < index || (finished && idx < 3));
+        });
+      }
+
+      function updateSendState() {
+        if (loading || finished) {
+          send.disabled = true;
+          return;
+        }
+        send.disabled = input.value.trim().length === 0;
+      }
+
+      function addRow(role, meta, text, extraClass) {
+        var row = document.createElement('div');
+        row.className = 'chat-row ' + role;
+        var avatar = document.createElement('span');
+        avatar.className = 'chat-avatar';
+        avatar.textContent = role === 'user' ? '나' : '새싹';
+        var bubble = document.createElement('div');
+        bubble.className = 'chat-bubble' + (extraClass ? ' ' + extraClass : '');
+        if (meta) {
+          var metaEl = document.createElement('p');
+          metaEl.className = 'chat-meta';
+          metaEl.textContent = meta;
+          bubble.appendChild(metaEl);
+        }
+        var textEl = document.createElement('p');
+        textEl.className = 'chat-text';
+        textEl.textContent = text;
+        bubble.appendChild(textEl);
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        transcript.appendChild(row);
+        scrollToBottom();
+        return row;
+      }
+
+      function askCurrent() {
+        updateProgress();
+        addRow('assistant', '새싹링고 · ' + (index + 1) + '/3', QUESTIONS[index].text);
+        input.placeholder = QUESTIONS[index].placeholder;
+        input.disabled = false;
+        send.textContent = '보내기';
+        updateSendState();
+        input.focus();
+        status.textContent = '';
+      }
+
+      function resetChat() {
+        index = 0;
+        answers = ['', '', ''];
+        loading = false;
+        finished = false;
+        pendingRetry = false;
+        transcript.innerHTML = '';
+        input.value = '';
+        input.style.height = 'auto';
+        askCurrent();
+      }
+
+      function submitAnswer() {
+        if (loading) return;
+        if (finished) {
+          resetChat();
+          return;
+        }
+        if (pendingRetry) {
+          askFinal();
+          return;
+        }
+        var text = input.value.trim();
+        if (!text) {
+          status.textContent = '답변을 먼저 적어 주세요.';
+          input.focus();
+          return;
+        }
+        answers[index] = text;
+        input.value = '';
+        input.style.height = 'auto';
+        addRow('user', '나', text);
+        if (index < 2) {
+          index++;
+          askCurrent();
+          status.textContent = '';
+        } else {
+          index++;
+          setProgressDone();
+          askFinal();
+        }
+      }
+
+      function setProgressDone() {
+        steps.forEach(function (step) {
+          step.classList.remove('is-active');
+          step.classList.add('is-done');
+        });
+      }
+
+      function askFinal() {
+        loading = true;
+        finished = false;
+        pendingRetry = false;
+        input.disabled = true;
+        send.textContent = '만드는 중…';
+        send.disabled = true;
+        status.textContent = '답변을 정리해 추천 결과를 만드는 중이에요…';
+        addRow('assistant', '새싹링고', '답변을 모두 받았어요. 이제 추천 결과를 만들게요.');
+        callApi();
+      }
+
+      function normalizeParagraphs(todos) {
+        var list = Array.isArray(todos)
+          ? todos.filter(function (item) { return typeof item === 'string' && item.trim(); })
+          : [];
+        if (list.length === 1) {
+          var parts = list[0].trim().split(/\s*[①-④]\s*/).map(function (part) { return part.trim(); }).filter(Boolean);
+          if (parts.length > 1) list = parts;
+        }
+        return list.map(function (value, idx) {
+          return {
+            label: list.length === 1 ? '추천 설명' : (PARAGRAPH_LABELS[idx] || '추천 ' + (idx + 1)),
+            text: value.replace(/^[①-④]\s*/, '').trim()
+          };
+        });
+      }
+
+      function showError(message) {
+        loading = false;
+        input.disabled = true;
+        send.textContent = '다시 시도';
+        send.disabled = false;
+        pendingRetry = true;
+        status.textContent = message;
+        addRow('assistant', '안내', message, 'is-warning');
+      }
+
+      function callApi() {
+        fetch('/api/recommendations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q1: answers[0], q2: answers[1], q3: answers[2] })
+        })
+          .then(function (response) {
+            return response.json().then(function (data) {
+              return { ok: response.ok, data: data };
+            });
+          })
+          .then(function (result) {
+            if (!result.ok) {
+              showError((result.data && result.data.error) || '추천을 받지 못했어요. 서버가 켜져 있는지 확인하고 다시 시도해 주세요.');
+              return;
+            }
+            renderResult(result.data || {});
+          })
+          .catch(function () {
+            showError('서버에 연결하지 못했어요. 서버가 켜져 있는지 확인해 주세요.');
+          });
+      }
+
+      function renderResult(data) {
+        loading = false;
+        pendingRetry = false;
+        input.disabled = true;
+        send.disabled = true;
+        status.textContent = '';
+
+        if (data.is_relevant) {
+          if (typeof data.message === 'string' && data.message.trim()) {
+            addRow('assistant', '칭찬', data.message.trim(), 'is-result');
+          }
+          var paragraphs = normalizeParagraphs(data.todos);
+          if (paragraphs.length) {
+            addRow('assistant', '추천 할 일', '아래 네 가지를 이어서 해볼 수 있어요.', 'is-result');
+            paragraphs.forEach(function (item, idx) {
+              addRow('assistant', '추천 ' + (idx + 1) + '/4', item.text, 'is-result');
+            });
+          } else {
+            addRow('assistant', '안내', '추천 할 일을 받지 못했어요. 답변을 조금 더 적고 새로 시작해 주세요.', 'is-result');
+          }
+        } else {
+          addRow('assistant', '경고', (typeof data.message === 'string' && data.message.trim()) ? data.message.trim() : '강의 내용으로 다시 적어 주세요.', 'is-warning');
+          addRow('assistant', '안내', '답변을 다시 적은 뒤 새로 시작해 주세요.', 'is-result');
+        }
+
+        finished = true;
+        input.disabled = true;
+        send.textContent = '새로 시작';
+        send.disabled = false;
+        updateProgress();
+      }
+
+      input.addEventListener('input', function () {
+        input.style.height = 'auto';
+        input.style.height = Math.min(input.scrollHeight, 132) + 'px';
+        updateSendState();
+      });
+
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          submitAnswer();
+        }
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        submitAnswer();
+      });
+
+      askCurrent();
+    })();
+  </script>
+
+</body>
+</html>

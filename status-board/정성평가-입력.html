@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정성평가 응답 기록 · 새싹 링고 현황판</title>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5b6472;
+    --green: #58cc02;
+    --green-dark: #46b30a;
+    --green-light: #e9f9e2;
+    --yellow: #ffc800;
+    --yellow-light: #fff4d6;
+    --line: #1c1c1c;
+    --paper: #ffffff;
+    --canvas: #f2fbe8;
+    --red: #c0392b;
+    --red-light: #fde0e0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { height: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .page {
+    width: min(100%, 1680px);
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 44px) clamp(20px, 4vw, 56px) 56px;
+  }
+
+  .top {
+    position: relative;
+    background: var(--paper);
+    border: 3px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--line);
+    padding: clamp(18px, 3vw, 30px);
+    margin-bottom: clamp(18px, 3vw, 28px);
+  }
+
+  .kicker {
+    margin: 0 0 6px;
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .top p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: clamp(14px, 1.8vw, 17px);
+  }
+
+  .bg-sprout {
+    position: absolute;
+    top: 50%;
+    right: clamp(12px, 4vw, 40px);
+    transform: translateY(-50%);
+    width: clamp(56px, 9vw, 120px);
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  @media (max-width: 600px) {
+    .bg-sprout {
+      top: 14px;
+      right: 12px;
+      transform: none;
+      width: 56px;
+    }
+    .top {
+      padding-right: calc(clamp(14px, 3vw, 28px) + 72px);
+    }
+  }
+
+  main {
+    display: grid;
+    gap: clamp(18px, 3vw, 28px);
+  }
+
+  section {
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 4px 0 var(--line);
+    padding: clamp(16px, 2.6vw, 26px);
+    min-width: 0;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: clamp(19px, 2.6vw, 24px);
+  }
+
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2.5px solid var(--line);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .평가-안내 {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    background: var(--green-light);
+    border: 2px solid var(--green-dark);
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--green-dark);
+  }
+
+  .평가-안내 strong { font-size: 15px; }
+
+  .평가-항목 {
+    margin: 0 0 18px;
+    padding: 16px 18px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: #fbfdf6;
+  }
+
+  .평가-항목-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .평가-항목-이름 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .평가-항목-이름 .항목-번호 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid var(--line);
+    font-size: 14px;
+    font-weight: 900;
+    margin-right: 8px;
+    flex: 0 0 auto;
+  }
+
+  .평가-항목-설명 {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+    margin: 0 0 12px;
+  }
+
+  .응답자-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .별명-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    background: var(--paper);
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .별명-input:focus {
+    outline: 2px solid var(--green);
+    outline-offset: 1px;
+  }
+
+  .점수-입력-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .점수-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .점수-선택 {
+    display: flex;
+    gap: 6px;
+  }
+
+  .점수-버튼 {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .점수-버튼:hover {
+    background: var(--green-light);
+  }
+
+  .점수-버튼.selected {
+    background: var(--green) !important;
+    border-color: var(--green-dark) !important;
+    color: #fff !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 0 3px var(--green-light) !important;
+  }
+
+  .응답자-추가-btn {
+    margin-top: 16px;
+    padding: 10px 24px;
+    background: var(--green);
+    color: #fff;
+    border: 2px solid var(--green-dark);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .응답자-추가-btn:hover {
+    background: var(--green-dark);
+  }
+
+  .응답자-추가-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* 응답자 표 */
+  .응답자-table-wrap {
+    margin-top: 24px;
+    overflow-x: auto;
+  }
+
+  .응답자-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .응답자-table-wrap th,
+  .응답자-table-wrap td {
+    padding: 8px 10px;
+    border: 1.5px solid var(--line);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .응답자-table-wrap thead th {
+    background: var(--green);
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+  }
+
+  .응답자-table-wrap tbody tr:nth-child(even) { background: #f8fcea; }
+
+  .응답자-table-wrap td.응답자-별명 {
+    font-weight: 800;
+    color: var(--green-dark);
+  }
+
+  .응답자-table-wrap td.점수-셀 {
+    text-align: center;
+    font-weight: 900;
+  }
+
+  .응답자-table-wrap td.점수-셀.없음 {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .삭제-btn {
+    padding: 4px 10px;
+    background: var(--red-light);
+    color: var(--red);
+    border: 1.5px solid var(--red);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .삭제-btn:hover {
+    background: var(--red);
+    color: #fff;
+  }
+
+  .응답자-없음 {
+    padding: 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    background: #fbfdf6;
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
+    margin-top: 14px;
+  }
+
+  .집계-요약 {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: var(--green-light);
+    border: 2px solid var(--green-dark);
+    border-radius: 12px;
+  }
+
+  .집계-요약 h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--green-dark);
+  }
+
+  .집계-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .집계-item {
+    padding: 8px 12px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .집계-item .라벨 {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .집계-item .값 {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--green-dark);
+  }
+
+  .집계-item .값.없음 {
+    color: var(--muted);
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  .act-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    border-color: var(--green-dark);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn-secondary:hover { background: var(--green-light); }
+
+  .저장-메시지 {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--green-light);
+    border: 2px solid var(--green-dark);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--green-dark);
+    display: none;
+  }
+
+  .저장-메시지.show { display: block; }
+  .저장-메시지.error {
+    background: #fde0e0;
+    border-color: #c0392b;
+    color: #922b21;
+  }
+
+  .링크-row {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .링크-row a {
+    color: #1257a8;
+    text-underline-offset: 2px;
+  }
+
+  footer {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="kicker">정성평가 응답 기록 · 새싹 링고 현황판</p>
+    <h1>정성평가 응답 기록</h1>
+    <p>동료 교육생별로 별명과 정성평가 점수를 입력해 기록에 남겨요. 입력된 내용은 브라우저 localStorage에 저장되고, 현황판 정성평가 요약 카드에 자동으로 반영돼요. · 문서 담당 작성 (2026-12-24)</p>
+    <img class="bg-sprout" src="sprout.png" alt="" aria-hidden="true">
+  </header>
+
+  <main>
+
+    <section class="평가-입력">
+      <h2><span class="num">입력</span>응답자별 정성평가 점수 입력</h2>
+
+      <div class="평가-안내">
+        <strong>💡 사용 방법</strong><br>
+        아래 별명 입력칸에 응답자 이름을 적고, 각 항목별 1~5점 버튼을 눌러 점수를 선택한 뒤 <strong>응답자 추가</strong> 버튼을 누르면 기록에 남아요. 입력된 값은 현황판 정성평가 요약 카드에 자동 반영돼요.
+      </div>
+
+      <!-- 응답자 추가 폼 -->
+      <div class="평가-항목">
+        <div class="평가-항목-head">
+          <div class="평가-항목-이름">
+            <span class="항목-번호">★</span>응답자 정보
+          </div>
+        </div>
+
+        <label class="응답자-label">응답자 별명</label>
+        <input type="text" class="별명-input" id="별명-input" placeholder="예: 문경수, 김교육, 박테스트 …" maxlength="20">
+
+        <!-- 항목 1: 개념 반영도 -->
+        <p class="평가-항목-설명" style="margin-bottom:8px;"><strong>1) 개념 반영도</strong> — 붙여넣은 프롬프트 로그의 핵심 내용이 퀴즈에 잘 반영되었는가?</p>
+        <div class="점수-입력-row">
+          <span class="점수-label">평점:</span>
+          <div class="점수-선택" data-항목="개념반영도">
+            <button class="점수-버튼" data-점수="1" type="button">1</button>
+            <button class="점수-버튼" data-점수="2" type="button">2</button>
+            <button class="점수-버튼" data-점수="3" type="button">3</button>
+            <button class="점수-버튼" data-점수="4" type="button">4</button>
+            <button class="점수-버튼" data-점수="5" type="button">5</button>
+          </div>
+        </div>
+
+        <!-- 항목 2: 정답·해설 신뢰도 -->
+        <p class="평가-항목-설명" style="margin: 10px 0 8px;"><strong>2) 정답·해설 신뢰도</strong> — 정답과 1문장 해설에 틀린 내용(환각)이나 어색한 표현이 없는가?</p>
+        <div class="점수-입력-row">
+          <span class="점수-label">평점:</span>
+          <div class="점수-선택" data-항목="정답해설신뢰도">
+            <button class="점수-버튼" data-점수="1" type="button">1</button>
+            <button class="점수-버튼" data-점수="2" type="button">2</button>
+            <button class="점수-버튼" data-점수="3" type="button">3</button>
+            <button class="점수-버튼" data-점수="4" type="button">4</button>
+            <button class="점수-버튼" data-점수="5" type="button">5</button>
+          </div>
+        </div>
+
+        <!-- 항목 3: 사용 편의성 -->
+        <p class="평가-항목-설명" style="margin: 10px 0 8px;"><strong>3) 사용 편의성</strong> — 프롬프트 복붙부터 객관식 퀴즈 풀이까지 과정이 간편하고 직관적인가?</p>
+        <div class="점수-입력-row">
+          <span class="점수-label">평점:</span>
+          <div class="점수-선택" data-항목="사용편의성">
+            <button class="점수-버튼" data-점수="1" type="button">1</button>
+            <button class="점수-버튼" data-점수="2" type="button">2</button>
+            <button class="점수-버튼" data-점수="3" type="button">3</button>
+            <button class="점수-버튼" data-점수="4" type="button">4</button>
+            <button class="점수-버튼" data-점수="5" type="button">5</button>
+          </div>
+        </div>
+
+        <button class="응답자-추가-btn" id="응답자-추가-버튼" type="button">＋ 응답자 추가</button>
+      </div>
+
+      <!-- 응답자 표 -->
+      <div class="응답자-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>응답자 별명</th>
+              <th>개념 반영도</th>
+              <th>정답·해설 신뢰도</th>
+              <th>사용 편의성</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="응답자-표-본문">
+          </tbody>
+        </table>
+      </div>
+      <div class="응답자-없음" id="응답자-없음-표시">아직 추가된 응답자가 없어요. 위 별명과 점수를 입력한 뒤 '응답자 추가' 버튼을 눌러주세요.</div>
+
+      <!-- 집계 요약 -->
+      <div class="집계-요약" id="집계-요약">
+        <h3>📊 집계 요약</h3>
+        <div class="집계-grid">
+          <div class="집계-item">
+            <div class="라벨">총 응답자 수</div>
+            <div class="값" id="총-응답자-수">0명</div>
+          </div>
+          <div class="집계-item">
+            <div class="라벨">개념 반영도 평균</div>
+            <div class="값" id="평균-개념반영도">—</div>
+          </div>
+          <div class="집계-item">
+            <div class="라벨">정답·해설 신뢰도 평균</div>
+            <div class="값" id="평균-정답해설신뢰도">—</div>
+          </div>
+          <div class="집계-item">
+            <div class="라벨">사용 편의성 평균</div>
+            <div class="값" id="평균-사용편의성">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 버튼 -->
+      <div class="act-buttons">
+        <button class="btn btn-primary" id="저장-버튼" type="button">💾 점수 저장 (현황판 반영)</button>
+        <span style="flex:1;"></span>
+        <button class="btn btn-secondary" id="초기화-버튼" type="button">🗑 전체 초기화</button>
+      </div>
+
+      <div class="저장-메시지" id="저장-메시지"></div>
+
+      <div class="링크-row">
+        <strong>현황판 연결</strong> · <a href="index.html">새싹 링고 현황판</a>에서 반영된 정성평가 평균을 확인할 수 있어요.
+      </div>
+    </section>
+
+  </main>
+
+  <footer>근거: 정성평가 항목(개념 반영도, 정답·해설 신뢰도, 사용 편의성) · 파일에 없는 내용은 '아직'으로 두었습니다.</footer>
+
+</div>
+
+<script>
+  (function () {
+    console.log('[정성평가-입력] 스크립트 시작, document.readyState:', document.readyState);
+    // ===== 항목 정의 =====
+    const 항목들 = [
+      { id: '개념반영도', 이름: '개념 반영도', 설명: '붙여넣은 프롬프트 로그의 핵심 내용이 퀴즈에 잘 반영되었는가?' },
+      { id: '정답해설신뢰도', 이름: '정답·해설 신뢰도', 설명: '정답과 1문장 해설에 틀린 내용(환각)이나 어색한 표현이 없는가?' },
+      { id: '사용편의성', 이름: '사용 편의성', 설명: '프롬프트 복붙부터 객관식 퀴즈 풀이까지 과정이 간편하고 직관적인가?' }
+    ];
+
+    const STORAGE_KEY = '정성평가-입력-데이터';
+    const 현황판_KEY = '정성평가데이터-현황판';
+
+    // ===== DOM =====
+    const 별명입력 = document.getElementById('별명-input');
+    const 응답자추가버튼 = document.getElementById('응답자-추가-버튼');
+    const 응답자표본문 = document.getElementById('응답자-표-본문');
+    const 응답자없음표시 = document.getElementById('응답자-없음-표시');
+    const 저장버튼 = document.getElementById('저장-버튼');
+    const 초기화버튼 = document.getElementById('초기화-버튼');
+    const 저장메시지 = document.getElementById('저장-메시지');
+    const 총응답자수표시 = document.getElementById('총-응답자-수');
+    const 평균개념반영도표시 = document.getElementById('평균-개념반영도');
+    const 평균정답해설신뢰도표시 = document.getElementById('평균-정답해설신뢰도');
+    const 평균사용편의성표시 = document.getElementById('평균-사용편의성');
+
+    const 점수선택엘들 = document.querySelectorAll('.점수-선택');
+    const 직접입력엘들 = document.querySelectorAll('.직접-입력');
+
+    // ===== 상태 =====
+    // 현재 입력 중인 응답자: { 별명, 개념반영도, 정답해설신뢰도, 사용편의성 }
+    let 현재입력 = { 별명: '', 개념반영도: null, 정답해설신뢰도: null, 사용편의성: null };
+    let 응답자목록 = [];
+
+    const 초안_KEY = '정성평가-입력-초안';
+
+    // ===== 현재 입력 중인 응답자 초안 저장 =====
+    function 초안저장() {
+      try {
+        localStorage.setItem(초안_KEY, JSON.stringify({
+          별명: 현재입력.별명,
+          개념반영도: 현재입력.개념반영도,
+          정답해설신뢰도: 현재입력.정답해설신뢰도,
+          사용편의성: 현재입력.사용편의성,
+          저장시각: new Date().toISOString()
+        }));
+        console.log('[초안저장] 저장 완료:', 현재입력.별명, 현재입력.개념반영도, 현재입력.정답해설신뢰도, 현재입력.사용편의성);
+      } catch (e) { /* 무시 */ }
+    }
+
+    // ===== localStorage 로드 =====
+    function 로드() {
+      console.log('[로드] 시작, STORAGE_KEY 존재 여부:', localStorage.getItem(STORAGE_KEY) !== null);
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const 저장 = JSON.parse(raw);
+          응답자목록 = 저장.응답자 ?? [];
+          버튼선택해제();
+          표갱신();
+          집계갱신();
+        }
+      } catch (e) { /* 무시 */ }
+
+      // ===== 초안 복원 =====
+      console.log('[로드] 초안 복원 시도, 초안_KEY 존재 여부:', localStorage.getItem(초안_KEY) !== null);
+      try {
+        const draftRaw = localStorage.getItem(초안_KEY);
+        if (draftRaw) {
+          const draft = JSON.parse(draftRaw);
+          console.log('[초안 복원] draft 데이터:', draft);
+          현재입력.별명 = draft.별명 || '';
+          별명입력.value = 현재입력.별명;
+          if (draft.개념반영도 !== null && draft.개념반영도 !== undefined) {
+            현재입력.개념반영도 = draft.개념반영도;
+            const el = document.querySelector('.점수-선택[data-항목="개념반영도"] .점수-버튼[data-점수="' + draft.개념반영도 + '"]');
+            if (el) el.classList.add('selected');
+          }
+          if (draft.정답해설신뢰도 !== null && draft.정답해설신뢰도 !== undefined) {
+            현재입력.정답해설신뢰도 = draft.정답해설신뢰도;
+            const el = document.querySelector('.점수-선택[data-항목="정답해설신뢰도"] .점수-버튼[data-점수="' + draft.정답해설신뢰도 + '"]');
+            if (el) el.classList.add('selected');
+          }
+          if (draft.사용편의성 !== null && draft.사용편의성 !== undefined) {
+            현재입력.사용편의성 = draft.사용편의성;
+            const el = document.querySelector('.점수-선택[data-항목="사용편의성"] .점수-버튼[data-점수="' + draft.사용편의성 + '"]');
+            if (el) el.classList.add('selected');
+          }
+        } else {
+          console.log('[초안 복원] 초안이 없습니다 (draftRaw null/undefined)');
+        }
+      } catch (e) {
+        console.error('[초안 복원] 오류:', e);
+      }
+    }
+
+    // ===== 버튼 선택 처리 =====
+    function 선택처리(선택엘, 항목id) {
+      console.log('[선택처리] 호출됨, 선택엘:', 선택엘, '항목id:', 항목id);
+      const 점수 = parseInt(선택엘.dataset.점수, 10);
+      console.log('[선택처리] 점수:', 점수);
+      선택엘.closest('.점수-선택').querySelectorAll('.점수-버튼').forEach(function (b) {
+        b.classList.remove('selected');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      선택엘.classList.add('selected');
+      선택엘.setAttribute('aria-pressed', 'true');
+      console.log('[선택처리] selected 추가 후:', 선택엘.classList.contains('selected'));
+      현재입력[항목id] = 점수;
+      // 같은 항목의 직접 입력 필드 초기화
+      const 직접필드 = document.querySelector('.직접-입력[data-항목="' + 항목id + '"]');
+      if (직접필드) 직접필드.value = '';
+      // 현재 입력 중인 응답자 초안을 localStorage에 자동 저장
+      초안저장();
+    }
+
+    // DOM 준비 완료 후 이벤트 리스너 등록
+    function 등록이벤트리스너() {
+      점수선택엘들.forEach(function (선택엘) {
+        console.log('[점수선택엘들] 처리 중:', 선택엘, 'data-항목:', 선택엘.dataset.항목);
+        선택엘.querySelectorAll('.점수-버튼').forEach(function (버튼) {
+          console.log('[점수-버튼] 리스너 등록:', 버튼, 'data-점수:', 버튼.dataset.점수);
+          버튼.addEventListener('click', function () {
+            console.log('[클릭] 버튼 클릭됨, 항목id:', 선택엘.dataset.항목);
+            const 항목id = 선택엘.dataset.항목;
+            선택처리(버튼, 항목id);
+          });
+        });
+      });
+    }
+
+    // DOM이 준비되었으면 바로 실행, 아니면 DOMContentLoaded 대기
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', 등록이벤트리스너);
+    } else {
+      등록이벤트리스너();
+    }
+
+    // ===== 버튼 선택 해제 =====
+    function 버튼선택해제() {
+      document.querySelectorAll('.점수-버튼.selected').forEach(function (b) {
+        b.classList.remove('selected');
+      });
+    }
+
+    // ===== 응답자 표 갱신 =====
+    function 표갱신() {
+      응답자표본문.innerHTML = '';
+      if (응답자목록.length === 0) {
+        응답자없음표시.style.display = 'block';
+      } else {
+        응답자없음표시.style.display = 'none';
+        응답자목록.forEach(function (응답자, index) {
+          const tr = document.createElement('tr');
+          const 번호 = index + 1;
+
+          const 항목점수표시 = 항목들.map(function (항목) {
+            const 점수 = 응답자[항목.id];
+            if (점수 !== null && 점수 !== undefined) {
+              return '<td class="점수-셀">' + 점수 + '</td>';
+            }
+            return '<td class="점수-셀 없음">—</td>';
+          }).join('');
+
+          tr.innerHTML =
+            '<td>' + 번호 + '</td>' +
+            '<td class="응답자-별명">' + 항목들.map(function() { return ''; }).join('') + 응답자.별명 + '</td>' +
+            항목점수표시 +
+            '<td><button class="삭제-btn" data-인덱스="' + index + '" type="button">삭제</button></td>';
+
+          응답자표본문.appendChild(tr);
+        });
+
+        // 삭제 버튼 이벤트
+        응답자표본문.querySelectorAll('.삭제-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const 인덱스 = parseInt(btn.dataset.인덱스, 10);
+            응답자목록.splice(인덱스, 1);
+            표갱신();
+            집계갱신();
+          });
+        });
+      }
+    }
+
+    // ===== 집계 갱신 =====
+    function 집계갱신() {
+      const 총응답자 = 응답자목록.length;
+      총응답자수표시.textContent = 총응답자 + '명';
+
+      항목들.forEach(function (항목) {
+        const 점수들 = 응답자목록
+          .map(function (r) { return r[항목.id]; })
+          .filter(function (s) { return s !== null && s !== undefined; });
+
+        const 표시엘 = {
+          '개념반영도': 평균개념반영도표시,
+          '정답해설신뢰도': 평균정답해설신뢰도표시,
+          '사용편의성': 평균사용편의성표시
+        }[항목.id];
+
+        if (점수들.length === 0) {
+          표시엘.textContent = '—';
+          표시엘.className = '값 없음';
+        } else {
+          const 평균 = 점수들.reduce(function (a, b) { return a + b; }, 0) / 점수들.length;
+          표시엘.textContent = 평균.toFixed(2) + ' / 5.0';
+          표시엘.className = '값';
+        }
+      });
+    }
+
+    // ===== 응답자 추가 =====
+    응답자추가버튼.addEventListener('click', function () {
+      const 별명 = 별명입력.value.trim();
+      if (!별명) {
+        별명입력.style.borderColor = 'var(--red)';
+        별명입력.focus();
+        저장메시지.className = '저장-메시지 show error';
+        저장메시지.textContent = '❌ 별명을 입력해 주세요.';
+        return;
+      }
+      별명입력.style.borderColor = '';
+
+      // 점수 확인
+      const 누락된항목 = 항목들.filter(function (항목) {
+        return 현재입력[항목.id] === null || 현재입력[항목.id] === undefined;
+      });
+
+      if (누락된항목.length > 0) {
+        저장메시지.className = '저장-메시지 show error';
+        저장메시지.textContent = '❌ 모든 항목(1~5)의 점수를 선택해 주세요. 빠진 항목: ' + 누락된항목.map(function(i) { return i.이름; }).join(', ') + '.';
+        return;
+      }
+
+      // 중복 별명 확인
+      const 기존인덱스 = 응답자목록.findIndex(function (r) { return r.별명 === 별명; });
+      if (기존인덱스 !== -1) {
+        저장메시지.className = '저장-메시지 show error';
+        저장메시지.textContent = '⚠️ "' + 별명 + '" 님은 이미 등록되어 있어요. 기존 기록을 덮어쓰시려면 삭제 후 다시 추가해 주세요.';
+        return;
+      }
+
+      const 새응답자 = {
+        별명: 별명,
+        개념반영도: 현재입력.개념반영도,
+        정답해설신뢰도: 현재입력.정답해설신뢰도,
+        사용편의성: 현재입력.사용편의성,
+        입력시각: new Date().toISOString()
+      };
+
+      응답자목록.push(새응답자);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ 응답자: 응답자목록 }));
+
+      // 현황판 데이터도 갱신
+      갱신현황판데이터();
+
+      표갱신();
+      집계갱신();
+
+      // 입력 폼 초기화
+      별명입력.value = '';
+      현재입력 = { 별명: '', 개념반영도: null, 정답해설신뢰도: null, 사용편의성: null };
+      버튼선택해제();
+
+      저장메시지.className = '저장-메시지 show';
+      저장메시지.textContent = '✅ "' + 별명 + '" 님 기록 추가 완료! · 현황판 정성평가 요약 카드에 반영됐어요.';
+
+      // 초안 삭제 (응답자 추가 성공 시)
+      try { localStorage.removeItem(초안_KEY); } catch (e) { /* 무시 */ }
+    });
+
+    // ===== 별명 입력 변경 시 초안 저장 =====
+    별명입력.addEventListener('input', function () {
+      현재입력.별명 = 별명입력.value;
+      초안저장();
+    });
+    function 갱신현황판데이터() {
+      const 항목데이터 = 항목들.map(function (항목) {
+        const 점수들 = 응답자목록
+          .map(function (r) { return r[항목.id]; })
+          .filter(function (s) { return s !== null && s !== undefined; });
+
+        if (점수들.length === 0) {
+          return {
+            id: 항목.id,
+            이름: 항목.이름,
+            설명: 항목.설명,
+            점수: 0,
+            집계상태: '대기중'
+          };
+        }
+
+        const 평균 = 점수들.reduce(function (a, b) { return a + b; }, 0) / 점수들.length;
+        return {
+          id: 항목.id,
+          이름: 항목.이름,
+          설명: 항목.설명,
+          점수: 평균,
+          집계상태: '집계완료'
+        };
+      });
+
+      const 현황판데이터 = {
+        응답자수: 응답자목록.length,
+        항목: 항목데이터
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ 응답자: 응답자목록 }));
+        localStorage.setItem(현황판_KEY, JSON.stringify(현황판데이터));
+      } catch (e) {
+        저장메시지.className = '저장-메시지 show error';
+        저장메시지.textContent = '❌ 저장 중 오류가 발생했어요.';
+      }
+    }
+
+    // ===== 저장 버튼 =====
+    저장버튼.addEventListener('click', function () {
+      갱신현황판데이터();
+      저장메시지.className = '저장-메시지 show';
+      저장메시지.textContent = '✅ 저장 완료! · ' + 응답자목록.length + '명 응답 · 현황판 정성평가 요약 카드에 반영됐어요.';
+    });
+
+    // ===== 초기화 =====
+    초기화버튼.addEventListener('click', function () {
+      if (응답자목록.length === 0) return;
+      if (!confirm('정말 모든 응답자 기록을 삭제하시겠어요?')) return;
+
+      응답자목록 = [];
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(현황판_KEY);
+
+      표갱신();
+      집계갱신();
+
+      별명입력.value = '';
+      현재입력 = { 별명: '', 개념반영도: null, 정답해설신뢰도: null, 사용편의성: null };
+      버튼선택해제();
+
+      저장메시지.className = '저장-메시지 show';
+      저장메시지.textContent = '🗑 모든 기록이 삭제됐어요.';
+    });
+
+    // ===== 로드 =====
+    로드();
+    console.log('[정성평가-입력] 스크립트 종료, 점수선택엘들 개수:', 점수선택엘들.length, '직접입력엘들 개수:', 직접입력엘들.length);
+  })();
+</script>
+</body>
+</html>

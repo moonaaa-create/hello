@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새싹 교육 리마인드</title>
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5b6472;
+    --green: #58cc02;
+    --green-dark: #46b30a;
+    --green-light: #e9f9e2;
+    --yellow: #ffc800;
+    --line: #1c1c1c;
+    --paper: #ffffff;
+    --canvas: #f2fbe8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    align-items: start;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .stage {
+    position: relative;
+    container-type: inline-size;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    padding: clamp(10px, 1.8cqi, 24px);
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    gap: clamp(6px, 1cqi, 14px);
+    background: var(--canvas);
+  }
+
+  .bg-sprout {
+    position: absolute;
+    right: -6%;
+    bottom: -12%;
+    width: 80%;
+    height: auto;
+    opacity: 0.18;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero,
+  .main,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .sprout-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: clamp(80px, 18cqi, 200px);
+    height: clamp(80px, 13cqi, 150px);
+    display: block;
+    object-fit: contain;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(10px, 2cqi, 24px);
+    align-items: center;
+    background: var(--paper);
+    border: 3px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--line);
+    padding: clamp(12px, 2cqi, 24px);
+  }
+
+  .eyebrow {
+    margin: 0 0 4px;
+    color: var(--green-dark);
+    font-size: clamp(10px, 1.1cqi, 14px);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 2.6cqi, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: clamp(11px, 1.35cqi, 19px);
+  }
+
+  .scope {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 6px 12px;
+    background: var(--yellow);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: clamp(11px, 1.35cqi, 17px);
+    font-weight: 900;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat {
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--line);
+    padding: clamp(8px, 1.2cqi, 14px);
+  }
+
+  .stat b {
+    display: block;
+    font-size: clamp(14px, 1.8cqi, 26px);
+    line-height: 1.2;
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: clamp(10px, 1.1cqi, 14px);
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.15fr;
+    grid-template-rows: auto auto 1fr;
+    gap: clamp(8px, 1cqi, 14px);
+    min-height: 0;
+  }
+
+  section {
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 4px 0 var(--line);
+    padding: clamp(10px, 1.4cqi, 18px);
+    min-height: 0;
+  }
+
+  section.full { grid-column: 1 / -1; }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: clamp(14px, 1.8cqi, 24px);
+  }
+
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9cqi;
+    height: 1.9cqi;
+    min-width: 22px;
+    min-height: 22px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid var(--line);
+    color: var(--ink);
+    font-size: clamp(11px, 1.4cqi, 16px);
+    font-weight: 900;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 6px 12px;
+    margin: 0;
+  }
+
+  .facts dt {
+    color: var(--muted);
+    font-size: clamp(11px, 1.15cqi, 15px);
+    font-weight: 700;
+  }
+
+  .facts dd {
+    margin: 0;
+    font-size: clamp(12px, 1.35cqi, 17px);
+    font-weight: 800;
+  }
+
+  .leadline {
+    margin: 0;
+    font-size: clamp(14px, 1.9cqi, 26px);
+    font-weight: 900;
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .mini {
+    background: var(--green-light);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(8px, 1.1cqi, 14px);
+  }
+
+  .mini span {
+    display: block;
+    color: #3c7a0a;
+    font-size: clamp(9px, 1.05cqi, 13px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .mini strong {
+    display: block;
+    margin-top: 3px;
+    font-size: clamp(11px, 1.3cqi, 17px);
+    line-height: 1.4;
+  }
+
+  .todo {
+    display: inline-block;
+    background: var(--yellow);
+    border: 2px solid var(--line);
+    color: var(--ink);
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: clamp(10px, 1.1cqi, 14px);
+    font-weight: 900;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(10px, 1.15cqi, 15px);
+  }
+
+  caption {
+    padding: 0 0 6px;
+    color: var(--muted);
+    font-size: clamp(10px, 1.1cqi, 14px);
+    text-align: left;
+  }
+
+  th, td {
+    padding: 6px 8px;
+    border: 1.5px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--green);
+    color: var(--ink);
+    font-size: clamp(10px, 1.15cqi, 14px);
+    font-weight: 800;
+  }
+
+  tbody tr:nth-child(even) { background: #f7fcea; }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .two p {
+    margin: 0;
+    padding: clamp(8px, 1.2cqi, 14px);
+    background: var(--green-light);
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    font-size: clamp(11px, 1.3cqi, 17px);
+  }
+
+  footer {
+    color: var(--muted);
+    font-size: clamp(10px, 1.1cqi, 14px);
+    text-align: center;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 420px;
+  }
+
+  @media (max-aspect-ratio: 16 / 9) {
+    .stage {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      min-height: 100vh;
+    }
+  }
+
+  @container (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .main { grid-template-columns: 1fr; grid-template-rows: auto; }
+    section.full { grid-column: auto; }
+  }
+
+  @container (max-width: 560px) {
+    .mini-grid, .two { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* 창이 작아질 때 내용 최소 폭이 화면을 넘거나 위쪽이 잘리지 않도록 보정한다.
+     그리드 트랙을 minmax(0, ...)로 유연하게 두고, 내용이 스테이지보다 높아지면
+     높이가 고정된 16:9 대신 페이지가 늘어나 스크롤되게 한다. */
+  html { height: auto; min-height: 100%; }
+  body { height: auto; min-height: 100vh; }
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    min-height: min-content;
+  }
+  .stage > * { min-width: 0; }
+  .main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto auto;
+  }
+  .main > * { min-width: 0; }
+  section { min-width: 0; }
+  .hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    min-width: 0;
+  }
+  .hero > * { min-width: 0; }
+  .hero-text, .stats, .stats > * { min-width: 0; }
+  @container (max-width: 1100px) {
+    .main { grid-template-columns: minmax(0, 1fr); }
+    .hero { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: 1fr; }
+  }
+  .bg-sprout { right: 0; }
+  @media (max-width: 540px) {
+    /* 작은 화면에서는 새싹 이미지를 본문 위에 겹치지 않고 흐름 끝에 둔다. */
+    .sprout-img {
+      position: static;
+      width: 72px;
+      height: auto;
+      margin: 10px 0 0 auto;
+    }
+  }
+  @media (min-aspect-ratio: 16/9) and (max-height: 820px) {
+    .stage {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      min-height: 100vh;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <svg class="bg-sprout" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="#46b30a" stroke-width="12" stroke-linecap="round">
+      <path d="M200 380 C 200 320 200 270 200 220"/>
+      <path d="M200 290 C 160 285 125 245 140 200 C 185 205 205 245 200 290"/>
+      <path d="M200 250 C 240 245 275 205 260 160 C 215 165 195 205 200 250"/>
+    </g>
+    <circle cx="200" cy="205" r="14" fill="#58cc02" stroke="#46b30a" stroke-width="8"/>
+  </svg>
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">주제 페이지 · 리마인드 루틴</p>
+      <h1>새싹 교육 리마인드</h1>
+      <p class="subtitle">대학생 문경수의 하루 배움 재회상 루틴</p>
+      <p class="scope">평일 교육일 · 핵심 3개 이내 · 입력 1건 → 정리 데이터 → 결과 화면 1개</p>
+      <img class="sprout-img" src="sprout.png" alt="" aria-hidden="true">
+    </div>
+    <div class="stats">
+      <div class="stat"><b>평일 교육일</b><span>입력 시점</span></div>
+      <div class="stat"><b>핵심 3개</b><span>입력 범위</span></div>
+      <div class="stat"><b>18시</b><span>알림 시점</span></div>
+      <div class="stat"><b>10분</b><span>목표 시간</span></div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section>
+      <h2><span class="num">1</span>사용자</h2>
+      <dl class="facts">
+        <dt>이름</dt><dd>문경수</dd>
+        <dt>신분</dt><dd>대학생</dd>
+        <dt>수신</dt><dd>매일 교육 후 18시 리마인드</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2><span class="num">2</span>목적</h2>
+      <p class="leadline">하루 배운 내용 재회상·정리·기억</p>
+    </section>
+
+    <section>
+      <h2><span class="num">3</span>입력</h2>
+      <div class="mini-grid">
+        <div class="mini"><span>무엇</span><strong>평일 교육일 핵심 3개 이내</strong></div>
+        <div class="mini"><span>어디서</span><strong>새싹 금천캠퍼스</strong></div>
+        <div class="mini"><span>자료</span><strong>sample/input-1.txt · input-2.txt</strong></div>
+        <div class="mini"><span>형식</span><strong>날짜·출처·핵심 3문장 정리 데이터 (sample/output-1·2.txt)</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">4</span>출력</h2>
+      <div class="mini-grid">
+        <div class="mini"><span>알림</span><strong>18시, 1일 1회</strong></div>
+        <div class="mini"><span>복습 기록</span><strong>재회상 결과</strong></div>
+        <div class="mini"><span>형식·전달</span><strong>정리 데이터(sample/output-1·2.txt) → 결과 화면</strong></div>
+        <div class="mini"><span>수신</span><strong>문경수 본인</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">5</span>제약조건</h2>
+      <div class="mini-grid">
+        <div class="mini"><span>시점</span><strong>평일 교육 종료 18시, 1일 1회</strong></div>
+        <div class="mini"><span>자료</span><strong>정해진 자료 없음</strong></div>
+        <div class="mini"><span>수단</span><strong>솔라웍스 기록·리마인드</strong></div>
+        <div class="mini"><span>시간</span><strong>현재 20분 → 목표 10분</strong></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">6</span>성공 기준</h2>
+      <div class="table-scroll">
+      <table>
+        <caption>기준선이 없는 항목은 '—'로 표시</caption>
+        <thead>
+          <tr><th scope="col">지표</th><th scope="col">지금 값</th><th scope="col">목표 값</th><th scope="col">재는 방법</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>알림 도착 여부</td>
+            <td>알림 없음</td>
+            <td>평일 교육일 1회 18시</td>
+            <td>도착 여부·시각 확인</td>
+          </tr>
+          <tr>
+            <td>핵심 3개 재회상·기록</td>
+            <td>종이 기록 20분</td>
+            <td>10분 내</td>
+            <td>기록 화면·소요 시간 확인</td>
+          </tr>
+          <tr>
+            <td>유지 기간</td>
+            <td>—</td>
+            <td>미정</td>
+            <td>목표 확정 시 연속 일수</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="full">
+      <h2><span class="num">7</span>제외 범위</h2>
+      <div class="two">
+        <p><strong>제외</strong>자습·과제·여러 과목 전체·하루 전체 포괄 복습</p>
+        <p><strong>범위</strong>평일 교육일 핵심 3개 이내 재회상·기록</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>근거: agents-memo.txt, draft.md · 미정 항목은 '미정'으로 표시</footer>
+</div>
+</body>
+</html>

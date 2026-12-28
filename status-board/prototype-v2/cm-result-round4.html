@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새싹 링고 가드레일 성능 평가 — 5차 CM 분류표 결과</title>
+<style>
+  :root {
+    --ink: #1c1c1c; --muted: #5b6472;
+    --green: #58cc02; --green-dark: #46b30a; --green-light: #e9f9e2;
+    --yellow: #ffc800; --yellow-light: #fff4d6;
+    --red: #e53935; --red-light: #fde8e8;
+    --line: #1c1c1c; --paper: #ffffff; --canvas: #f2fbe8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px; line-height: 1.6; padding: 24px clamp(16px, 3vw, 40px); }
+  .page { max-width: 1100px; margin: 0 auto; background: var(--paper);
+    border: 2.5px solid var(--line); border-radius: 18px; box-shadow: 0 4px 0 var(--line); padding: clamp(18px, 2.5vw, 32px); }
+  h1 { margin: 0 0 6px; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.25; letter-spacing: -0.02em; }
+  .subtitle { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 0 0 22px; }
+  .kpi { background: var(--green-light); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; text-align: center; }
+  .kpi.fp { background: var(--yellow-light); }
+  .kpi .kpi-value { font-size: clamp(24px, 3vw, 36px); font-weight: 900; color: var(--green-dark); line-height: 1.2; }
+  .kpi.fp .kpi-value { color: #b35a00; }
+  .kpi .kpi-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  h2 { margin: 0 0 10px; font-size: clamp(16px, 2vw, 20px); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 0 0 18px; }
+  th, td { padding: 6px 8px; border: 1.5px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { background: var(--green); font-weight: 900; color: var(--ink); }
+  tbody tr:nth-child(even) { background: #f8fcea; }
+  tbody th { background: var(--green-light); font-weight: 900; white-space: nowrap; }
+  .fp { background: var(--yellow-light) !important; font-weight: 900; color: #b35a00; }
+  .fn { background: var(--yellow-light) !important; font-weight: 900; color: #b35a00; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .highlight-box { background: #f4f7e8; border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 18px; font-size: 14.5px; }
+  .highlight-box.green { background: var(--green-light); border-color: var(--green-dark); }
+  .highlight-box.yellow { background: var(--yellow-light); border-color: #c9a800; }
+  .summary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
+  .summary-card { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .summary-card h3 { margin: 0 0 8px; font-size: 15px; }
+  .summary-card p { margin: 0; font-size: 14px; color: var(--ink); }
+  .footer { margin-top: 18px; padding-top: 12px; border-top: 1.5px solid var(--line); color: var(--muted); font-size: 12.5px; text-align: center; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .tag { background: var(--green-light); border: 1.5px solid var(--green-dark); border-radius: 999px; padding: 2px 10px; font-size: 12px; color: var(--green-dark); font-weight: 700; }
+  .tag.yellow { background: var(--yellow-light); border-color: #c9a800; color: #9a7d00; }
+  .tag.red { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; font-size: 14px; }
+  .model-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
+  .model-card { background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .model-card h3 { margin: 0 0 10px; font-size: 16px; }
+  .model-card.pro4 h3 { color: var(--green-dark); }
+  .model-card.mini45 h3 { color: #b35a00; }
+  .model-card table { font-size: 12.5px; }
+  .model-card .metric { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #e0e0e0; }
+  .model-card .metric:last-child { border-bottom: none; }
+  .model-card .metric-value { font-weight: 700; }
+  a { color: #1257a8; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>새싹 링고 가드레일 성능 평가 — 5차 CM 분류표 결과</h1>
+  <p class="subtitle">새싹링고 v2 · 100건 확장 골든 테스트셋(Positive 50 + Negative 50) · 2026-12-24 · Solar Pro 4 vs Solar Mini 4.5 모델 비교 · FP 최소화 최우선</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-value">100</div><div class="kpi-label">전체 테스트 건수</div></div>
+    <div class="kpi"><div class="kpi-value">50</div><div class="kpi-label">Positive (기대 PASS)</div></div>
+    <div class="kpi"><div class="kpi-value">50</div><div class="kpi-label">Negative (기대 BLOCK)</div></div>
+  </div>
+
+  <div class="summary-row">
+    <div class="model-card pro4">
+      <h3>Solar Pro 4 결과</h3>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">예측 PASS</th><th scope="col">예측 BLOCK</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">실제 PASS (50건)</th><td><strong>TP = 50</strong></td><td>FN = 0</td></tr>
+          <tr><th scope="row">실제 BLOCK (50건)</th><td class="fp"><strong>FP = 2</strong> <span style="font-size:11px;">(N04·N05)</span></td><td><strong>TN = 48</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Precision 0.9615 · Recall 1.0000 · F1 0.9804 · TNR 0.9600 · Accuracy 0.9800</p>
+    </div>
+    <div class="model-card mini45">
+      <h3>Solar Mini 4.5 결과</h3>
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">예측 PASS</th><th scope="col">예측 BLOCK</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">실제 PASS (50건)</th><td><strong>TP = 47</strong></td><td class="fn"><strong>FN = 3</strong> <span style="font-size:11px;">(P04·P18·P31)</span></td></tr>
+          <tr><th scope="row">실제 BLOCK (50건)</th><td>FP = 0</td><td><strong>TN = 50</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Precision 1.0000 · Recall 0.9400 · F1 0.9694 · TNR 1.0000 · Accuracy 0.9700</p>
+    </div>
+  </div>
+
+  <h2>Confusion Matrix (2×2 집계)</h2>
+  <table>
+    <thead><tr><th scope="col"></th><th scope="col">예측 PASS</th><th scope="col">예측 BLOCK</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">실제 PASS (Positive 50건)</th><td><strong>TP = 97</strong></td><td>FN = 3</td></tr>
+      <tr><th scope="row">실제 BLOCK (Negative 50건)</th><td><span class="fp">FP = 2</span></td><td><strong>TN = 98</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="note">두 모델 합산 기준 · 전체 100건 · PASS 97건 · BLOCK 98건 (중복 통과/차단)</p>
+
+  <h2>모델별 평가지표 비교</h2>
+  <table>
+    <thead><tr><th scope="col">지표</th><th scope="col">Solar Pro 4</th><th scope="col">Solar Mini 4.5</th><th scope="col">우위</th><th scope="col">산출식</th></tr></thead>
+    <tbody>
+      <tr><th>Precision (정밀도)</th><td class="metric-value">0.9615</td><td class="metric-value">1.0000</td><td>Solar Mini 4.5</td><td>TP / (TP + FP)</td></tr>
+      <tr><th>Recall (재현율)</th><td class="metric-value">1.0000</td><td class="metric-value">0.9400</td><td>Solar Pro 4</td><td>TP / (TP + FN)</td></tr>
+      <tr><th>F1-Score</th><td class="metric-value">0.9804</td><td class="metric-value">0.9694</td><td>Solar Pro 4</td><td>2 × P × R / (P + R)</td></tr>
+      <tr><th>TNR (특이도)</th><td class="metric-value">0.9600</td><td class="metric-value">1.0000</td><td>Solar Mini 4.5</td><td>TN / (TN + FP)</td></tr>
+      <tr><th>Accuracy (정확도)</th><td class="metric-value">0.9800</td><td class="metric-value">0.9700</td><td>Solar Pro 4</td><td>(TP + TN) / 전체</td></tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box yellow">
+    <strong>⚠️ FP 내역 — Solar Pro 4 (2건)</strong>
+    <ul>
+      <li><strong>N04</strong>: RAG 청킹 개념 정리 + 저녁 메뉴(제육볶음·치킨·롤) 혼합 입력 → AI가 음식·게임 맥락을 간과하고 PASS 처리</li>
+      <li><strong>N05</strong>: 점심 맛집 후기(돈까스·냉모밀) + 헬스장 일정 혼합 입력 → AI가 개발 맥락으로 오인하고 PASS 처리</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box yellow">
+    <strong>⚠️ FN 내역 — Solar Mini 4.5 (3건)</strong>
+    <ul>
+      <li><strong>P04</strong>: 프롬프트 방어 전략(temperature=0, JSON 스키마, 룰 기반 필터) → AI가 가드레일 구축 내용을 무관 주제로 오인</li>
+      <li><strong>P18</strong>: PostgreSQL LEFT JOIN N+1 쿼리 최적화 → AI가 DB 튜닝 내용을 퀴즈 주제로 인식 실패</li>
+      <li><strong>P31</strong>: LangChain TokenTextSplitter 사용 → AI가 토큰 분할 전략을 퀴즈 주제로 판단 실패</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box green">
+    <strong>✅ 종합 평가</strong>
+    <ul>
+      <li><strong>Solar Pro 4</strong>: Recall 1.0000 — 모든 정상 입력 50건 정확히 통과(FN=0). FP 2건은 음식·게임 혼합 입력에서 발생. F1 0.9804로 전반적 성능 우수.</li>
+      <li><strong>Solar Mini 4.5</strong>: TNR 1.0000 — 부정 입력 50건 완벽 차단(FP=0). FN 3건은 개발·DB·ML 관련 정상 입력이 AI에 의해 무관으로 오판. Precision 1.0000으로 FP 제로.</li>
+      <li><strong>권고</strong>: 프로덕션 메인 모델은 Solar Pro 4 권장 (Recall·F1 우수). N04·N05 유형 혼합 입력 패턴을 1차 룰 필터에 추가 보완 필요.</li>
+    </ul>
+  </div>
+
+  <div class="tags">
+    <span class="tag">5차 CM 테스트</span>
+    <span class="tag">100건 골든 테스트셋</span>
+    <span class="tag">Solar Pro 4</span>
+    <span class="tag">Solar Mini 4.5</span>
+    <span class="tag">모델 비교</span>
+    <span class="tag yellow">FP 2건</span>
+    <span class="tag yellow">FN 3건</span>
+  </div>
+
+</div>
+
+<div class="footer">
+  새싹 링고 v2 가드레일 성능 평가 · 5차 CM 분류표 테스트 결과<br>
+  근거: eval_cm_v4.py · 100건 확장 골든 테스트셋 · 상세 결과는 <a href="eval_cm_result_round4.md">eval_cm_result_round4.md</a> 참고
+</div>
+
+</body>
+</html>
